@@ -1,0 +1,100 @@
+/* A colourful lacquered-sign treatment, confined to the Home hero. The
+   dark jewel tones remain legible on the existing warm festival artwork. */
+#home h1.heritage-title .heritage-word>span{
+ --letter-ink:#7d293c;--letter-top:#c54e58;--letter-base:#521b35;
+ color:var(--letter-ink);background:none;
+ -webkit-text-fill-color:currentColor;-webkit-text-stroke:.65px #52253a;
+ text-shadow:0 1px 0 #ffdaaa,0 3px 0 #5d2a3b50;
+ filter:none;animation:none;will-change:auto;
+}
+#home h1.heritage-title .heritage-word>span:nth-child(1){--letter-ink:#98460b;--letter-top:#eeb54b;--letter-base:#823109}
+#home h1.heritage-title .heritage-word>span:nth-child(2){--letter-ink:#a72646;--letter-top:#ed6681;--letter-base:#7a173e}
+#home h1.heritage-title .heritage-word>span:nth-child(3){--letter-ink:#713774;--letter-top:#be80b9;--letter-base:#492454}
+#home h1.heritage-title .heritage-word>span:nth-child(4){--letter-ink:#16746c;--letter-top:#66c3a8;--letter-base:#07594e}
+#home h1.heritage-title .heritage-word>span:nth-child(5){--letter-ink:#3e4f83;--letter-top:#8096d1;--letter-base:#34305e}
+#home h1.heritage-title .heritage-word>span:nth-child(6){--letter-ink:#a93431;--letter-top:#ef815c;--letter-base:#81213a}
+#home h1.heritage-title .heritage-word>span:nth-child(7){--letter-ink:#12645e;--letter-top:#78c1a0;--letter-base:#164746}
+#home h1.heritage-title .heritage-year{color:#652a4d;text-shadow:0 2px 0 #ffcf92,0 4px 0 #722a3740}
+/* Only use clipped gradient lettering when the browser supports the clip;
+   the solid jewel colours above are the readable fallback. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ #home h1.heritage-title .heritage-word>span{
+  background-image:linear-gradient(165deg,var(--letter-top) 0%,var(--letter-ink) 48%,var(--letter-base) 100%);
+  background-size:100% 100%;background-clip:text;-webkit-background-clip:text;
+  color:var(--letter-ink);-webkit-text-fill-color:transparent;text-shadow:none;
+  filter:drop-shadow(0 1px 0 #ffe0ad) drop-shadow(0 3px 0 #6b303c35);
+ }
+ #home h1.heritage-title .heritage-year{
+  background-image:linear-gradient(145deg,#c06e33 0%,#8b3152 45%,#4c2345 100%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.5px #57223f;text-shadow:none;filter:drop-shadow(0 2px 0 #ffcf92);
+ }
+}
+/* Retain the original floating title and desktop size, with enough breathing
+   room for very narrow phones. No layout changes on larger screens. */
+@media(max-width:400px){
+ #home h1.heritage-title{font-size:clamp(37px,13.15vw,56px)}
+ #home h1.heritage-title .heritage-word>span{-webkit-text-stroke:.45px #542639}
+ #home h1.heritage-title .heritage-year{font-size:clamp(24px,6.6vw,32px)}
+}
+/* Device- and browser-capability fallbacks: vh for older mobile engines,
+   conventional transform animations, safe label space for short screens. */
+@supports not (height:100svh){
+ .mandala-portal{--mandala-size:min(81vw,76vh,650px)}
+ .mandala-backdrop::after{width:min(92vw,87vh)}
+ .chapter-visual{width:min(96vw,125vh,880px)}
+ @media(max-width:600px){.mandala-portal{--mandala-size:min(91vw,64vh,430px)}.chapter-visual{width:min(100vw,125vh)}}
+}
+@supports not (aspect-ratio:1){
+ .mandala-assembly{height:var(--mandala-size)}
+ .mandala-core{height:13%}
+ .mandala-backdrop::after{height:min(92vw,87vh)}
+ .chapter-visual{height:min(64vw,83vh,587px)}
+ .heritage-book{height:64%;min-height:125px}
+ .book-rosette{height:34%}
+}
+.chapter-label,.mandala-caption{
+ bottom:max(22px,5vh,calc(env(safe-area-inset-bottom,0px) + 16px));
+}
+@media(max-height:480px) and (orientation:landscape){
+ .chapter-visual{width:min(82vw,115vh,660px);width:min(82vw,115svh,660px)}
+ .mandala-portal{--mandala-size:min(67vw,67vh,410px);--mandala-size:min(67vw,67svh,410px)}
+ .chapter-label,.mandala-caption{bottom:max(9px,env(safe-area-inset-bottom,0px));font-size:clamp(13px,3.7vh,19px)}
+ .mandala-caption span{font-size:17px}.mandala-caption strong{font-size:10px}
+}
+/* Older Safari and other engines without registered custom properties
+   get a smooth fade instead of a radial mask whose radius cannot interpolate. */
+.motion-fade-iris .mandala-portal.is-revealing .mandala-backdrop{
+ -webkit-mask-image:none;mask-image:none;animation:chapter-out .83s ease-out forwards;
+}
+@supports not (transform-style:preserve-3d){
+ .mandala-assembly,.mandala-plane,.heritage-book,.book-cover{transform-style:flat}
+ .mandala-plane{animation-name:mandala-planar}
+ .book-cover{animation-name:book-flat-open}
+}
+@keyframes mandala-planar{from{opacity:0;transform:rotate(var(--spin-from)) scale(.65)}to{opacity:1;transform:rotate(var(--spin-to)) scale(1)}}
+@keyframes book-flat-open{0%,15%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
+/* Lower-cost scenes still show the same nine concepts. Scope effects to the
+   transition, never the navigation or original content. */
+.motion-lite .mandala-sparks i:nth-child(n+19){display:none}
+.motion-lite .mandala-plane{--depth:0px;--rise:0px}
+.motion-lite .mandala-core{box-shadow:none}
+.motion-lite .mandala-sparks i{box-shadow:none}
+.motion-lite .chapter-backdrop:before,.motion-lite .mandala-backdrop::before{opacity:.15}
+.motion-lite .spot-beam{mix-blend-mode:normal}
+.motion-lite .book-shadow{filter:none;opacity:.4}
+.motion-lite .hero-art,.motion-lite .entrance-bg{animation:none!important}
+.motion-lite #cursor-ring{display:none!important}
+@media(hover:none),(pointer:coarse){
+ .spot-beam{mix-blend-mode:normal}.book-shadow{filter:none;opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){
+ #home h1.heritage-title{animation:none!important;transform:none!important}
+ .chapter-transition,.mandala-portal,#about-storybook{display:none!important}
+}
+@media(forced-colors:active){
+ #home h1.heritage-title .heritage-word>span,#home h1.heritage-title .heritage-year{
+  background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;
+  -webkit-text-stroke:0;filter:none;text-shadow:none;
+ }
+}

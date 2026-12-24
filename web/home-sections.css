@@ -1,0 +1,75 @@
+/* Four distinct festival destinations, balanced 4x1 and 2x2 layouts. */
+#mega-nights{position:relative}
+#mega-nights .mega-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#mega-nights .mega-grid a{min-width:0}
+#mega-nights .mega-grid span{font-size:clamp(21px,2.2vw,32px)}
+@media(max-width:830px){
+ #mega-nights .mega-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mega-nights .mega-grid span{font-size:clamp(20px,4.4vw,29px)}
+}
+@media(max-width:370px){#mega-nights .mega-grid a{min-height:126px}#mega-nights .mega-grid span{font-size:19px;left:10px;bottom:12px}}
+.about-poster,[data-home-motion]{position:relative}
+/* Full SECTION cover — not a floating card overlay. Content retains its
+   geometry but is completely invisible/inactive until the timer finishes. */
+body[data-route="home"] .section-motion-active>:not(.home-scene){
+ visibility:hidden!important;opacity:0!important;pointer-events:none!important;
+}
+body[data-route="home"] .section-motion-active:before,
+body[data-route="home"] .section-motion-active:after{visibility:hidden!important}
+.home-scene,#about-storybook.home-scene{
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+ z-index:15;display:block;overflow:hidden;border-radius:inherit;
+ pointer-events:none;background:radial-gradient(ellipse at center,#60304a,#29152d 72%,#1e1226);
+ border:0;box-shadow:none;opacity:1;isolation:isolate;
+}
+.home-scene[hidden],#about-storybook.home-scene[hidden]{display:none!important}
+.home-scene-art{
+ position:absolute;top:0;left:0;right:0;margin:auto;
+ width:min(96%,760px);height:min(100%,440px,60vh);height:min(100%,440px,60svh);
+ display:grid;place-items:center;
+}
+.home-scene-inner{width:100%;height:100%;display:grid;place-items:center;animation:home-scene-art-in .3s ease both}
+.home-scene .chapter-art{max-height:100%;max-width:100%;overflow:visible}
+#about-storybook.home-scene .story-scene{width:min(100%,660px);height:100%;aspect-ratio:auto}
+#about-storybook.home-scene{background:radial-gradient(ellipse,#785264,#381c35 72%)}
+.home-scene-spotlight{background:radial-gradient(ellipse at 50% 80%,#674132,#23132d 52%,#0e0b18)}
+.home-scene-legacy{background:radial-gradient(ellipse,#6c3b50,#2f1633 63%,#191120)}
+.home-scene-colour{background:radial-gradient(ellipse,#542b56,#24152f 55%,#181023)}
+.home-scene-threads{background:radial-gradient(ellipse,#4b2945,#28192e 55%,#15101c)}
+.home-scene-ticker,.home-scene-partners{background:#391e38}
+.home-scene-ticker .home-scene-art,.home-scene-partners .home-scene-art{height:100%;width:min(92%,850px)}
+.home-ribbon-vector{width:100%;height:100%;max-width:720px;max-height:100%}
+.ribbon-core{stroke-dashoffset:100;animation:ribbon-draw 1.4s ease-out both}
+.ribbon-bead{transform-box:fill-box;transform-origin:center;animation:ribbon-bead .8s var(--bead-delay) ease-out both}
+@keyframes ribbon-draw{to{stroke-dashoffset:0}}
+@keyframes ribbon-bead{from{opacity:0;transform:scale(.25) rotate(-30deg)}to{opacity:1;transform:none}}
+/* Fade only the illustration, NOT the full-coverage curtain. */
+.section-motion-reveal>.home-scene .home-scene-inner{animation:home-scene-art-out .83s ease-in-out both}
+@keyframes home-scene-art-in{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+@keyframes home-scene-art-out{to{opacity:0;transform:scale(1.12)}}
+/* Artist legacy: a film archive arrives, record grooves illuminate and
+   the two tracks converge into the next chapter's star. */
+.legacy-film{transform-box:fill-box;transform-origin:center;animation:legacy-arrive 1.3s cubic-bezier(.18,.7,.32,1) both}
+.legacy-record{transform-box:fill-box;transform-origin:center;animation:legacy-disc 1.4s .13s ease-out both}
+.legacy-record.right{animation-delay:.28s}
+.legacy-line{stroke-dashoffset:100;animation:legacy-trace .9s .45s ease-out both}
+.legacy-star{transform-box:fill-box;transform-origin:center;animation:legacy-star .65s 1s ease-out both}
+@keyframes legacy-arrive{from{opacity:0;transform:translateX(-160px) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes legacy-disc{from{opacity:.2;transform:rotate(-135deg) scale(.7)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes legacy-trace{to{stroke-dashoffset:0}}
+@keyframes legacy-star{from{opacity:0;transform:scale(.1) rotate(-45deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:600px){
+ .home-scene-art{height:min(100%,310px,55vh);height:min(100%,310px,55svh);border-radius:13px}
+ .home-scene .heritage-book{width:83%}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .home-scene-art{height:min(100%,65vh);height:min(100%,65svh);width:min(96%,100vh)}
+}
+.motion-lite .home-scene{box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+ .home-scene,#about-storybook.home-scene{display:none!important;animation:none!important}
+ body[data-route="home"] .section-motion-active>:not(.home-scene){
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+ }
+ body[data-route="home"] .section-motion-active:before,body[data-route="home"] .section-motion-active:after{visibility:visible!important}
+}

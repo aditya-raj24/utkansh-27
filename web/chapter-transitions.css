@@ -1,0 +1,127 @@
+/* Each transition is temporary; no styling of the existing page layout. */
+.chapter-transition{position:fixed;inset:0;z-index:2000;isolation:isolate;overflow:hidden;display:grid;place-items:center;pointer-events:auto;color:#ffe3ae}
+.chapter-transition[hidden]{display:none!important}
+.chapter-backdrop{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,#592b47,#28162e 49%,#100c19 100%);opacity:1}
+.chapter-backdrop:before{position:absolute;inset:0;content:"";background-image:radial-gradient(#e8b98133 1px,transparent 1.5px);background-size:22px 22px;opacity:.4}
+.chapter-visual{width:min(96vw, 125svh, 880px);aspect-ratio:3/2;position:relative;display:grid;place-items:center;perspective:1000px}
+.chapter-art{display:block;width:100%;height:100%;overflow:visible}
+.chapter-art g,.chapter-art circle,.chapter-art ellipse,.chapter-art path{transform-box:fill-box;transform-origin:center}
+.chapter-label{position:absolute;bottom:max(5vh,20px);left:12px;right:12px;text-align:center;font:400 clamp(18px,3vw,29px)/1.2 Georgia,serif;letter-spacing:.025em;color:#ffe0ab;animation:chapter-label .55s .35s both}
+@keyframes chapter-cover{from{opacity:0}to{opacity:1}}
+@keyframes chapter-label{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Keep the destination hidden until the full chapter animation ends. */
+.chapter-transition.is-revealing .chapter-backdrop{animation:none;opacity:1}
+.chapter-transition.is-revealing .chapter-visual{animation:chapter-fly-out .83s cubic-bezier(.4,0,.2,1) forwards}
+.chapter-transition.is-revealing .chapter-label{animation:chapter-out .5s ease-out forwards}
+@keyframes chapter-out{to{opacity:0}}
+@keyframes chapter-fly-out{to{opacity:0;transform:scale(1.18)}}
+/* Colour Explosion — six powder plumes bloom outwards like festival gulal. */
+[data-chapter="colour"] .chapter-backdrop{background:radial-gradient(ellipse at center,#542b56,#24152f 55%,#181023)}
+.powder-bloom{animation:powder-burst 1.58s cubic-bezier(.11,.71,.21,1) both}
+.powder-plume{animation:plume-pop 1.12s var(--delay) cubic-bezier(.12,.6,.24,1) both}
+.powder-orbit{animation:powder-orbit 1.42s .1s ease-out both}
+.powder-core{animation:powder-flash 1.38s ease-out both}
+@keyframes powder-burst{0%{opacity:0;transform:scale(.1) rotate(-24deg)}22%{opacity:1}72%{transform:scale(1.28) rotate(4deg)}100%{opacity:.95;transform:scale(1.15) rotate(8deg)}}
+@keyframes plume-pop{0%{opacity:0;transform:scale(.24)}35%{opacity:1}100%{opacity:.9;transform:scale(1.23)}}
+@keyframes powder-orbit{from{opacity:0;transform:scale(.2) rotate(-60deg)}to{opacity:.85;transform:scale(1.12) rotate(12deg)}}
+@keyframes powder-flash{0%{opacity:0;transform:scale(.1)}20%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:scale(2.5)}}
+[data-chapter="colour"].is-revealing .chapter-visual{animation:powder-away .83s ease-out both}
+@keyframes powder-away{to{opacity:0;transform:scale(3.4) rotate(9deg)}}
+/* Phulkari Transformation — individual embroidered diamonds stitch together. */
+[data-chapter="phulkari"] .chapter-backdrop{background:radial-gradient(ellipse,#642944,#35152c 55%,#1a1022)}
+.embroidered-tile>path,.embroidered-tile>g,.embroidered-tile>circle{animation:stitch-in .8s var(--delay) cubic-bezier(.2,.75,.3,1) both}
+.embroidered-tile>path{stroke-dasharray:310;stroke-dashoffset:310}
+.embroidered-tile>circle{stroke-dasharray:none}
+.embroidery-emblem{animation:weave-emblem 1.14s .35s ease-out both}
+@keyframes stitch-in{from{opacity:0;stroke-dashoffset:310}to{opacity:1;stroke-dashoffset:0}}
+@keyframes weave-emblem{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+[data-chapter="phulkari"].is-revealing .chapter-visual{animation:weave-away .83s ease-in-out both}
+@keyframes weave-away{to{opacity:0;transform:scale(1.7) rotate(45deg)}}
+/* Rhythm of Punjab — dhol strikes, rocking drum and expanding beat waves. */
+[data-chapter="dhol"] .chapter-backdrop{background:radial-gradient(ellipse,#784329,#3c1b2b 58%,#1d1120)}
+.drum{animation:dhol-rock 1.7s cubic-bezier(.32,.68,.4,1) both}
+.beat-ring{animation:beat-wave 1.1s var(--delay) ease-out both}
+.stick-left{animation:stick-left 1.55s ease-in-out both}
+.stick-right{animation:stick-right 1.55s .08s ease-in-out both}
+.rhythm-spark{animation:rhythm-spark 1.1s var(--delay) ease-out both}
+@keyframes dhol-rock{0%{opacity:0;transform:scale(.6) rotate(-15deg)}20%{opacity:1;transform:scale(1.04) rotate(6deg)}38%,74%{transform:scale(.96) rotate(-6deg) translateY(5px)}55%,90%{transform:scale(1.07) rotate(5deg) translateY(-7px)}100%{opacity:1;transform:none}}
+@keyframes beat-wave{0%{opacity:0;transform:scale(.5)}24%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+@keyframes stick-left{0%{opacity:0;transform:translate(-45px,-55px) rotate(-45deg)}25%,65%{opacity:1;transform:translate(16px,20px) rotate(30deg)}44%,84%{transform:translate(-12px,-18px) rotate(-22deg)}100%{opacity:1;transform:none}}
+@keyframes stick-right{0%{opacity:0;transform:translate(45px,-55px) rotate(45deg)}25%,65%{opacity:1;transform:translate(-10px,19px) rotate(-25deg)}44%,84%{transform:translate(13px,-15px) rotate(24deg)}100%{opacity:1;transform:none}}
+@keyframes rhythm-spark{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.3)}100%{opacity:.5;transform:scale(1)}}
+[data-chapter="dhol"].is-revealing .chapter-visual{animation:beat-away .83s ease-out both}
+@keyframes beat-away{30%{transform:scale(1.08)}100%{opacity:0;transform:scale(.85) translateY(-28px)}}
+/* Heritage to Future — ornament resolves into a lit circuit and microchip. */
+[data-chapter="circuit"] .chapter-backdrop{background:radial-gradient(ellipse,#1d4f50,#172a39 53%,#101421)}
+.tech-motif{animation:heritage-morph 1.16s ease-in-out both}
+.circuit-wire{stroke-dasharray:100;stroke-dashoffset:100;animation:wire-trace .7s calc(.53s + var(--delay)) ease-out both}
+.circuit-node{animation:node-light .42s calc(.91s + var(--delay)) ease-out both}
+.chip{animation:chip-in .7s .62s both}
+@keyframes heritage-morph{0%{opacity:0;transform:scale(.54) rotate(-45deg)}32%{opacity:1;transform:scale(1.08) rotate(0)}100%{opacity:0;transform:scale(.24) rotate(45deg)}}
+@keyframes wire-trace{to{stroke-dashoffset:0}}
+@keyframes node-light{from{opacity:0;transform:scale(0)}65%{opacity:1;transform:scale(1.7)}to{opacity:1;transform:scale(1)}}
+@keyframes chip-in{from{opacity:0;transform:scale(.35) rotate(-45deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+[data-chapter="circuit"].is-revealing .chapter-visual{animation:tech-away .83s ease-out both}
+@keyframes tech-away{to{opacity:0;transform:scale(1.95) translateY(-12px)}}
+/* Rising Spotlight — sweeping cones meet and the microphone rises. */
+[data-chapter="spotlight"] .chapter-backdrop{background:radial-gradient(ellipse at 50% 80%,#674132,#23132d 52%,#0e0b18)}
+.spot-beam{transform-origin:50% 0!important;animation:spot-sweep 1.5s cubic-bezier(.2,.6,.3,1) both;mix-blend-mode:screen}
+.spot-beam.left{--sweep:-32deg}.spot-beam.right{--sweep:32deg}.spot-beam.centre{--sweep:0deg;animation-delay:.18s}
+.rising-mic{animation:mic-rise 1.4s .1s cubic-bezier(.17,.68,.21,1) both}
+@keyframes spot-sweep{0%{opacity:0;transform:rotate(var(--sweep)) scale(.3,1)}50%{opacity:.67}100%{opacity:.7;transform:rotate(0deg) scale(1)}}
+@keyframes mic-rise{from{opacity:0;transform:translateY(160px) scale(.75)}to{opacity:1;transform:translateY(0) scale(1)}}
+[data-chapter="spotlight"].is-revealing .chapter-visual{animation:spot-away .83s ease-in-out both}
+@keyframes spot-away{to{opacity:0;transform:translateY(-17%) scale(1.05)}}
+/* Journey Through Jharokhas — successively deeper carved arch frames. */
+[data-chapter="jharokha"] .chapter-backdrop{background:radial-gradient(ellipse,#70452d,#311b2c 53%,#161019)}
+.journey-arch{animation:arch-travel 1s var(--delay) cubic-bezier(.16,.66,.23,1) both}
+.welcome-light{animation:welcome-light .65s .99s ease-out both}
+@keyframes arch-travel{from{opacity:0;transform:scale(1.85)}to{opacity:1;transform:scale(var(--size))}}
+@keyframes welcome-light{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+[data-chapter="jharokha"].is-revealing .chapter-visual{animation:jharokha-through .83s cubic-bezier(.53,.04,.25,1) both}
+@keyframes jharokha-through{to{opacity:0;transform:scale(3.8)}}
+/* Threads of Unity — individual threads meet in a shared textile rosette. */
+[data-chapter="threads"] .chapter-backdrop{background:radial-gradient(ellipse,#4b2945,#28192e 55%,#15101c)}
+.unity-thread{stroke-dasharray:100;stroke-dashoffset:100;animation:thread-stitch .94s var(--delay) cubic-bezier(.2,.65,.3,1) both}
+.unity-knot{animation:unity-knot .7s .85s cubic-bezier(.2,.75,.3,1) both}
+@keyframes thread-stitch{to{stroke-dashoffset:0}}
+@keyframes unity-knot{from{opacity:0;transform:scale(.2) rotate(-90deg)}75%{opacity:1;transform:scale(1.12) rotate(7deg)}to{opacity:1;transform:none}}
+[data-chapter="threads"].is-revealing .chapter-visual{animation:thread-away .83s ease-out both}
+@keyframes thread-away{to{opacity:0;transform:scale(.58) rotate(-28deg)}}
+/* Heritage Storybook — a hinged cover on a spread of illustrated pages.
+   The same scene works in the full-screen About route and in the scroll area. */
+.story-scene{width:100%;height:100%;display:grid;place-items:center;perspective:950px;position:relative}
+.book-shadow{position:absolute;left:15%;right:15%;bottom:16%;height:12%;background:#120b17aa;filter:blur(18px);border-radius:50%;animation:chapter-cover .4s both}
+.heritage-book{position:relative;width:77%;aspect-ratio:1.56;transform-style:preserve-3d;transform:rotateX(12deg) rotateZ(-3deg);animation:book-arrive 1.7s cubic-bezier(.18,.65,.3,1) both}
+.book-left,.book-right,.book-cover{position:absolute;top:0;bottom:0;width:50%;border:2px solid #d1a06a;box-sizing:border-box;border-radius:3px 11px 11px 3px}
+.book-left,.book-right{background:linear-gradient(90deg,#dcc49e,#fcf1d7 10%,#f6e5c3 90%,#d1b78f);padding:5%;color:#6b2d39;box-shadow:0 5px 0 #d4b890,0 9px 0 #8e593b}
+.book-left{left:0;border-radius:11px 3px 3px 11px}.book-right{left:50%}
+.book-border{width:100%;height:100%;border:1px solid #b8804f;outline:3px double #b8804f66;outline-offset:4px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8%;padding:6%;text-align:center}
+.book-border span{font:700 clamp(12px,2vw,24px)/1.1 Georgia,serif;letter-spacing:.055em}
+.book-border small{font:italic clamp(8px,1.2vw,15px) Georgia,serif}
+.book-illustration,.book-art{width:88%;height:50%;border-radius:50% 50% 4% 4%;border:1px solid #a96947;background:center/cover no-repeat url('/assets/culture.webp')}
+.book-art{background-image:url('/assets/colours.webp')}
+.book-border i{width:78%;height:1px;background:#ac825e}
+.book-border i:last-child{width:55%}
+.book-cover{left:50%;transform-origin:left center;transform-style:preserve-3d;border:0;animation:book-open 1.45s .13s cubic-bezier(.28,.62,.16,1) both}
+.book-cover-front,.book-cover-back{position:absolute;inset:0;backface-visibility:hidden;padding:8%;border-radius:3px 11px 11px 3px;box-shadow:inset 0 0 0 2px #d3a06c,0 5px 0 #623a34}
+.book-cover-front{color:#edc68a;background:radial-gradient(ellipse,#73404c,#431c36)}
+.book-cover-back{background:linear-gradient(90deg,#dbc49d,#f6e6c7);transform:rotateY(180deg)}
+.book-cover-back:after{content:"";position:absolute;inset:10%;border:3px double #c18a5d;background:repeating-linear-gradient(45deg,transparent 0 13px,#b8784b25 13px 14px),repeating-linear-gradient(-45deg,transparent 0 13px,#b8784b25 13px 14px)}
+.book-rosette{width:42%;aspect-ratio:1;border:3px double #e5b779;transform:rotate(45deg);background:repeating-conic-gradient(#f5c88099 0deg 12deg,transparent 12deg 45deg);border-radius:35%}
+@keyframes book-arrive{0%{opacity:0;transform:translateY(35px) rotateX(27deg) rotateZ(-8deg) scale(.65)}30%{opacity:1}100%{opacity:1;transform:rotateX(12deg) rotateZ(-3deg) scale(1)}}
+@keyframes book-open{0%,15%{transform:rotateY(0)}100%{transform:rotateY(-178deg)}}
+[data-chapter="storybook"].is-revealing .chapter-visual{animation:book-away .83s ease-out both}
+@keyframes book-away{to{opacity:0;transform:scale(1.15) translateY(-18px)}}
+/* In-page About: the animation occupies the poster's existing footprint,
+   is non-interactive, and yields to the original content after 2.55 seconds. */
+#about-page{position:relative}
+#about-storybook{display:none;position:absolute;top:clamp(24px,5vw,70px);left:var(--pad,20px);right:var(--pad,20px);height:clamp(190px,42vw,420px);z-index:3;pointer-events:none;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse,#704054,#3a1c34 72%);border:1px solid #c190647a}
+#about-page.about-in-view:not(.about-finished) #about-storybook{display:grid;place-items:center}
+#about-storybook .story-scene{width:min(100%,640px);aspect-ratio:3/2;height:auto;max-height:100%}
+#about-page.about-show-content #about-storybook{animation:book-away .83s ease-out both}
+#about-page.about-ready.about-show-content .about-poster{animation:about-panel-arrive .83s ease-out both}
+@media(max-width:600px){.chapter-visual{width:min(100vw,125svh)}.chapter-label{bottom:max(8vh,24px)}.heritage-book{width:88%}.book-border{gap:6%}#about-storybook{left:12px;right:12px;height:clamp(190px,60vw,310px)}}
+@media(prefers-reduced-motion:reduce){.chapter-transition,#about-storybook{display:none!important}.chapter-transition *,#about-storybook *{animation:none!important}.about-ready .about-poster{opacity:1!important;transform:none!important;animation:none!important}}
+.book-cover-back{color:#6b2d39}
+.book-cover-back:after{z-index:-1}

@@ -1,0 +1,137 @@
+/* Utkansh 27: performance-led page changes, using small transparent WebP actors. */
+.hero .hero-kicker {font-size:clamp(15px,1.55vw,22px);letter-spacing:.085em;gap:14px;line-height:1.28;margin-bottom:27px;color:#57213d}
+.hero .hero-kicker .hero-presenter {max-width:790px}
+.hero .hero-emblem {width:52px;height:56px;flex-basis:52px}
+.hero h1.heritage-title {position:relative;animation:title-float 5.5s ease-in-out infinite;transform-origin:center}
+.hero h1.heritage-title .heritage-word>span {text-shadow:0 1px #ffce8c,0 3px #d77c4f35}
+.hero h1.heritage-title .heritage-year {text-shadow:0 2px #ffcb83,0 4px #ba5d4d2b}
+.hero h1.heritage-title:after {content:"";position:absolute;left:15%;right:15%;height:2px;bottom:-7px;border-radius:50%;background:linear-gradient(90deg,transparent,#b8794a 28%,#ffe5a5 50%,#b8794a 72%,transparent);opacity:.8}
+.hero-date {margin-bottom:14px}
+@keyframes title-float {0%,100%{transform:translate3d(0,0,0) rotate(-1.5deg)}50%{transform:translate3d(0,-9px,0) rotate(-.5deg)}}
+/* The two branch signals start at the base of each artist card, descend together,
+   travel equal distances toward the middle, merge, then continue down the trunk. */
+.trail-bridge{--branch-height:44px;overflow:visible}
+.trail-signal,.trail-signal.right {top:0;bottom:auto;left:0;right:auto;opacity:0;animation:trail-sync-left 4s linear infinite;animation-delay:0s;transform:translate(-50%,-50%);will-change:left,top,opacity}
+.trail-signal.right {left:auto;right:0;animation-name:trail-sync-right;transform:translate(50%,-50%)}
+.trail-merged {position:absolute;left:50%;top:0;width:8px;height:8px;border-radius:50%;background:#fff0b6;box-shadow:0 0 12px 2px #ffc477;transform:translate(-50%,-50%);opacity:0;animation:trail-merge 4s linear infinite;animation-delay:0s}
+.trail-pulse {animation:trail-follow 4s linear infinite;animation-delay:0s;transform:translateY(-50%)}
+@keyframes trail-sync-left{
+ 0%{left:0;top:0;opacity:0}3%{left:0;top:0;opacity:1}19%{left:0;top:var(--branch-height);opacity:1}55%{left:50%;top:var(--branch-height);opacity:1}56%,100%{left:50%;top:var(--branch-height);opacity:0}
+}
+@keyframes trail-sync-right{
+ 0%{right:0;top:0;opacity:0}3%{right:0;top:0;opacity:1}19%{right:0;top:var(--branch-height);opacity:1}55%{right:50%;top:var(--branch-height);opacity:1}56%,100%{right:50%;top:var(--branch-height);opacity:0}
+}
+@keyframes trail-merge{
+ 0%,54%{top:0;opacity:0}55%{top:0;opacity:1}75%{top:100%;opacity:1}76%,100%{top:100%;opacity:0}
+}
+@keyframes trail-follow{
+ 0%,75%{top:0;opacity:0}76%{top:0;opacity:1}96%{top:100%;opacity:1}97%,100%{top:100%;opacity:0}
+}
+/* A decorative stage on the route overlay. Each route has a distinct movement
+   pattern; translation/rotation only, with no canvas or animation JS loops. */
+.heritage-route-transition {--stage-gold:#f4ca8a}
+.route-curtain {transition:transform .42s cubic-bezier(.26,.7,.3,1)}
+.route-opening .route-curtain-left,.route-opening .route-curtain-right{transition-duration:.68s}
+.route-transition-center{width:min(92vw,1040px);gap:clamp(10px,3vh,24px);transform:scale(.97);opacity:0;transition:opacity .28s,transform .34s;align-items:center}
+.route-covered .route-transition-center{transition-delay:.16s}
+.route-opening .route-transition-center{transition-delay:0s;transform:scale(.96);opacity:0;transition-duration:.3s}
+.route-transition-center strong{font:700 clamp(28px,5.6vw,60px)/1.02 Georgia,serif;letter-spacing:-.045em;position:relative;color:#ffe7b5;text-align:center;padding-bottom:12px}
+.route-transition-center strong::after {position:absolute;content:"";height:1px;bottom:0;left:10%;right:10%;background:linear-gradient(90deg,transparent,#ffd794,transparent)}
+.performance-stage{position:relative;width:100%;height:clamp(165px,45vh,380px);isolation:isolate;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.performance-arch{position:absolute;inset:4% 6% 4%;border-radius:48% 48% 8px 8px / 40% 40% 8px 8px;border:2px solid #d8a9657a;background:radial-gradient(ellipse at 50% 70%,#e0a56449 0%,#632b484d 49%,#34182d33 76%);box-shadow:inset 0 0 0 5px #421b3333;z-index:-1}
+.performance-arch::before {content:"";position:absolute;inset:8px;border-radius:inherit;border:1px solid #f1c37b42}
+.performance-arch::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#f6c88a,transparent)}
+.performance-ensemble{width:min(95%,850px);height:96%;display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0 2% 3%;position:relative;z-index:1}
+img.performer{width:24.5%;height:100%;object-fit:contain;object-position:center bottom;display:block;flex:0 1 24.5%;max-width:unset;transform-origin:50% 93%;background:none;border:none;padding:0;border-radius:0;opacity:0}
+.route-covered .performer{animation:var(--dance,folk-dancer) 1.73s ease-in-out both;animation-delay:var(--entrance-delay,.1s)}
+.performer-dancer{--dance:folk-dancer;--entrance-delay:.08s;order:1}
+.performer-bhangra{--dance:folk-bhangra;--entrance-delay:.1s;order:2}
+.performer-shehnai{--dance:folk-shehnai;--entrance-delay:.12s;order:0}
+.performer-dhol{--dance:folk-dhol;--entrance-delay:.14s;order:3}
+/* Events = bhangra and dhol; Mega Star = music-led; Stay = slow welcome;
+   Team = a paired procession; other routes = the complete ensemble. */
+[data-performance="events"] .performer-bhangra{--dance:folk-bhangra;order:0;--entrance-delay:.04s}
+[data-performance="events"] .performer-dhol{--dance:folk-dhol;order:1;--entrance-delay:.06s}
+[data-performance="events"] .performer-dancer{--dance:folk-dancer;order:2;--entrance-delay:.12s}
+[data-performance="events"] .performer-shehnai{order:3;--entrance-delay:.15s}
+[data-performance="proshows"] .performer-shehnai,[data-performance="artist-detail"] .performer-shehnai{order:1;--dance:stage-musician;--entrance-delay:.04s}
+[data-performance="proshows"] .performer-dhol,[data-performance="artist-detail"] .performer-dhol{order:2;--dance:stage-musician;--entrance-delay:.08s}
+[data-performance="proshows"] .performer-dancer,[data-performance="artist-detail"] .performer-dancer{order:0;--dance:folk-welcome}
+[data-performance="proshows"] .performer-bhangra,[data-performance="artist-detail"] .performer-bhangra{order:3;--dance:folk-welcome}
+[data-performance="accommodation"] .performer{--dance:folk-welcome}
+[data-performance="accommodation"] .performer-dancer{order:0;--entrance-delay:0s}
+[data-performance="accommodation"] .performer-shehnai{order:1;--entrance-delay:.08s}
+[data-performance="team"] .performer{--dance:folk-procession}
+[data-performance="team"] .performer-dancer{order:0;--entrance-delay:.10s}
+[data-performance="team"] .performer-bhangra{order:3;--entrance-delay:.14s}
+[data-performance="team"] .performer-shehnai{order:1;--entrance-delay:.02s}
+[data-performance="team"] .performer-dhol{order:2;--entrance-delay:.06s}
+@keyframes folk-dancer{0%{opacity:0;transform:translate3d(-18px,24px,0) rotate(-9deg)}18%{opacity:1;transform:translate3d(0,0,0) rotate(0)}42%{opacity:1;transform:translate3d(5px,-12px,0) rotate(5deg)}65%{transform:translate3d(-5px,0,0) rotate(-5deg)}85%{transform:translate3d(3px,-8px,0) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes folk-bhangra{0%{opacity:0;transform:translate3d(18px,22px,0) rotate(7deg)}18%{opacity:1;transform:none}35%{transform:translate3d(0,-21px,0) rotate(-5deg)}52%{transform:translate3d(0,0,0) rotate(4deg)}70%{transform:translate3d(0,-18px,0) rotate(-4deg)}88%,100%{opacity:1;transform:none}}
+@keyframes folk-dhol{0%{opacity:0;transform:translate3d(15px,20px,0) rotate(7deg)}20%{opacity:1;transform:none}35%,70%{transform:translate3d(-4px,-8px,0) rotate(-4deg)}50%,85%{transform:translate3d(4px,0,0) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes folk-shehnai{0%{opacity:0;transform:translate3d(-20px,18px,0) rotate(-5deg)}20%{opacity:1;transform:none}50%{transform:translate3d(0,-4px,0) rotate(-4deg)}80%{transform:translate3d(0,1px,0) rotate(3deg)}100%{opacity:1;transform:none}}
+@keyframes stage-musician{0%{opacity:0;transform:translate3d(0,34px,0) scale(.8)}22%{opacity:1;transform:scale(1.02)}45%{transform:rotate(5deg) scale(1.04)}70%{transform:rotate(-5deg) scale(1)}100%{opacity:1;transform:none}}
+@keyframes folk-welcome{0%{opacity:0;transform:translate3d(0,22px,0) rotate(-7deg)}25%{opacity:1;transform:none}55%{transform:rotate(7deg) translate3d(0,-4px,0)}100%{opacity:1;transform:none}}
+@keyframes folk-procession{0%{opacity:0;transform:translate3d(-35px,10px,0)}25%{opacity:1;transform:translate3d(-15px,0,0)}48%{transform:translate3d(0,-10px,0) rotate(-4deg)}72%{transform:translate3d(8px,0,0) rotate(4deg)}100%{opacity:1;transform:none}}
+/* Scroll animation: the performance is visible before the original About panel. */
+.about-performance{display:none;position:absolute;top:clamp(32px,6vw,90px);left:var(--pad);right:var(--pad);width:auto;height:clamp(210px,42vw,440px);z-index:3;background:radial-gradient(ellipse at 50% 60%,#8b506063,#37182d);border:1px solid #d8a96575;border-radius:46% 46% 10px 10px / 27% 27% 10px 10px;transition:opacity .38s ease,transform .38s ease}
+.about-ready .about-performance{display:grid}
+.about-ready .about-poster{opacity:0;transform:translate3d(0,16px,0)}
+.about-ready.about-in-view .about-poster{animation:none}
+.about-in-view .about-performance .performer{animation:var(--dance,folk-dancer) 1.8s ease-in-out both;animation-delay:var(--entrance-delay,.1s)}
+.about-show-content .about-performance{opacity:0;transform:translate3d(0,-12px,0);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+.about-ready.about-show-content .about-poster{opacity:1;transform:none;animation:about-panel-arrive .6s ease-out both}
+@keyframes about-panel-arrive {from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+.gateway-door{transition:transform .78s cubic-bezier(.58,.02,.22,1)}
+@media(max-width:700px){
+ .trail-bridge{--branch-height:32px}
+ .hero .hero-kicker{font-size:clamp(11px,3.2vw,16px);letter-spacing:.04em;gap:8px;width:100%;margin-bottom:22px}
+ .hero .hero-emblem{width:32px;height:36px;flex-basis:32px}
+ .hero h1.heritage-title{margin-bottom:18px}
+ .route-transition-center{width:98vw;gap:12px}
+ .performance-stage{height:clamp(150px,44vw,260px)}
+ .performance-ensemble{width:100%;height:100%;padding:0 2% 4%}
+ .performance-arch{inset:4% 3%}
+ .about-performance{height:clamp(180px,62vw,320px);left:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero h1.heritage-title{animation:none!important;transform:none}
+ .trail-signal,.trail-merged,.trail-pulse {display:none!important;animation:none!important}
+ .about-performance{display:none!important}
+ .about-ready .about-poster{opacity:1!important;transform:none!important;animation:none!important}
+}
+
+/* Let petals complete their movement along with the slower gate reveal. */
+.gateway-opening .gateway-petals i {animation-duration:.78s}
+
+/* A traveling procession before the curtains or haveli doors open. */
+.route-performance{overflow:visible}
+.route-covered .route-performance .performance-ensemble,.about-in-view .about-performance .performance-ensemble{animation:heritage-crossing 1.84s cubic-bezier(.25,.5,.35,.9) both}
+@keyframes heritage-crossing{0%{transform:translate3d(-100vw,0,0)}25%{transform:translate3d(-22vw,0,0)}65%{transform:translate3d(15vw,0,0)}100%{transform:translate3d(100vw,0,0)}}
+.gateway-performance{position:absolute;inset:auto 0 4%;height:clamp(145px,36vh,320px);z-index:5;overflow:visible}
+.gateway-covered .gateway-performance .performance-ensemble{animation:heritage-crossing 1.65s .05s cubic-bezier(.25,.5,.35,.9) both}
+.gateway-covered .gateway-performance .performer{animation:var(--dance,folk-dancer) 1.65s ease-in-out both}
+.gateway-opening .gateway-performance{pointer-events:none}
+.category-choice{display:block;position:relative;text-decoration:none;transition:transform .22s,border-color .22s;min-width:0}
+.category-choice:hover,.category-choice:focus-visible{transform:translateY(-5px);border-color:#f5ce91}
+.category-choice .category-banner{height:clamp(250px,34vw,440px)}
+.category-choice .category-cta{display:inline-flex;gap:12px;align-items:center;font-weight:700;color:#ffe3a6;margin-top:22px;border:1px solid #ffd79a90;border-radius:999px;padding:10px 15px;background:#351b31af}
+.event-list-page .return-link{display:inline-block;margin-bottom:20px}
+.event-list-page .category-banner{border:1px solid #d4a06b65;border-radius:20px;height:clamp(180px,24vw,320px)}
+.event-list-page .category-search{padding:24px 0 8px}
+.event-list-page .category-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 0 22px;gap:18px}
+.sponsor-float{background:#fffdf5;backdrop-filter:none;border-color:#f3ca8e;padding:16px}
+.sponsor-float img{width:100%;height:100%;max-width:220px;object-fit:contain}
+.sponsor-ribbon .ribbon-logo{display:grid;place-items:center;width:clamp(100px,13vw,160px);height:48px;background:#fffdf5;border-radius:7px;padding:7px 10px;flex:none}
+.sponsor-ribbon .ribbon-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.footer-bottom .team-footer-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #f0c99085;border-radius:999px;color:#ffe4ba;font-weight:700}
+.footer-bottom .team-footer-link:hover{background:#f4cd8c;color:#32182a}
+@media(max-width:700px){
+ .category-choice .category-banner{height:250px}
+ .event-list-page .category-cards{grid-template-columns:1fr}
+ .footer-bottom{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+ .footer-bottom .brand{font-size:16px}
+ .footer-bottom .team-footer-link{font-size:12px;padding:8px 12px}
+ .sponsor-ribbon .ribbon-logo{height:42px}
+}
+@media(prefers-reduced-motion:reduce){.gateway-performance{display:none}.performance-ensemble{animation:none!important}}

@@ -1,0 +1,5 @@
+import {readdir,readFile,mkdir,writeFile,rm,cp} from 'node:fs/promises';
+import path from 'node:path';
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg','.ttf':'font/ttf','.png':'image/png','.svg':'image/svg+xml','.mp3':'audio/mpeg'};
+let assets={};async function scan(dir){for(const d of await readdir(dir,{withFileTypes:true})){const f=path.join(dir,d.name);if(d.isDirectory())await scan(f);else assets['/'+path.relative('web',f).replaceAll('\\','/')]=[types[path.extname(f)]||'application/octet-stream',(await readFile(f)).toString('base64')]}}
+await scan('web');await rm('dist',{recursive:true,force:true});await mkdir('dist/server',{recursive:true});await mkdir('dist/.openai',{recursive:true});await cp('.openai/hosting.json','dist/.openai/hosting.json');await writeFile('dist/server/index.js','const ASSETS='+JSON.stringify(assets)+';\n'+await readFile('worker/index.js','utf8'));console.log('Built worker and '+Object.keys(assets).length+' embedded assets');
