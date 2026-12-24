@@ -1,0 +1,380 @@
+/* Opening / route transition only. No changes to the existing page artwork.
+   Five independently transformed vector planes form a rotating 3D mandala. */
+@property --mandala-aperture {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.mandala-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  --mandala-size: min(81vw, 76svh, 650px);
+}
+.mandala-portal[hidden] {
+  display: none !important;
+}
+.mandala-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 48%, #4f2034 0%, #281225 41%, #120b17 77%, #100910 100%);
+  animation: mandala-cover .22s ease-out both;
+}
+.mandala-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .25;
+  background-image: radial-gradient(circle at center, #e6ac6e22 1px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+.mandala-backdrop::after {
+  content: "";
+  position: absolute;
+  width: min(92vw, 87svh);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle, #f6b25632, #7a276519 45%, transparent 69%);
+  animation: mandala-halo 1.72s ease-out both;
+}
+.mandala-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  perspective-origin: 50% 48%;
+  pointer-events: none;
+}
+.mandala-assembly {
+  position: relative;
+  width: var(--mandala-size);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  animation: mandala-assemble 1.72s cubic-bezier(.17,.7,.19,1) both;
+}
+.mandala-plane {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  animation: mandala-align 1.72s cubic-bezier(.18,.7,.15,1) both;
+}
+.mandala-plane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plane-1 {
+  --depth: -100px;
+  --rise: -40px;
+  --pitch: 47deg;
+  --yaw: -24deg;
+  --spin-from: -150deg;
+  --spin-to: 8deg;
+}
+.plane-2 {
+  --depth: -60px;
+  --rise: -20px;
+  --pitch: -43deg;
+  --yaw: 32deg;
+  --spin-from: 125deg;
+  --spin-to: -12deg;
+}
+.plane-3 {
+  --depth: 0px;
+  --rise: 0px;
+  --pitch: 51deg;
+  --yaw: 25deg;
+  --spin-from: -156deg;
+  --spin-to: 12deg;
+}
+.plane-4 {
+  --depth: 45px;
+  --rise: 18px;
+  --pitch: -50deg;
+  --yaw: -36deg;
+  --spin-from: 175deg;
+  --spin-to: -9deg;
+}
+.plane-5 {
+  --depth: 90px;
+  --rise: 30px;
+  --pitch: 35deg;
+  --yaw: 45deg;
+  --spin-from: -90deg;
+  --spin-to: 12deg;
+}
+.mandala-trace {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: mandala-draw 1.25s .1s ease-out forwards;
+}
+.mandala-core {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%,-50%) translateZ(40px);
+  background: radial-gradient(circle, #fffbe2 0%, #ffdfa0 12%, #f2b1499c 25%, #bd5c2b35 47%, transparent 70%);
+  box-shadow: 0 0 38px #f4b45380;
+  animation: mandala-awaken 1.72s ease-out both;
+}
+.mandala-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mandala-sparks i {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--spark);
+  height: var(--spark);
+  border-radius: 50%;
+  opacity: 0;
+  background: #f7b86d;
+  box-shadow: 0 0 12px #f9c681;
+  animation: mandala-spark 1.72s var(--delay) ease-out both;
+}
+.mandala-caption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: max(4vh, 17px);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: #ffe7b7;
+  text-align: center;
+  animation: mandala-caption-in .65s .45s both;
+}
+.mandala-caption span {
+  font-family: Georgia, serif;
+  font-size: clamp(18px,2.5vw,28px);
+  letter-spacing: -.03em;
+}
+.mandala-caption strong {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: #ebc99f;
+}
+@keyframes mandala-cover {
+  from {
+    opacity:0
+  }
+  to {
+    opacity:1
+  }
+}
+@keyframes mandala-halo {
+  from {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.35)
+  }
+  to {
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1)
+  }
+}
+@keyframes mandala-assemble {
+  0% {
+    opacity: 0;
+    transform: scale(.4) rotateX(-12deg) rotateY(20deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  66% {
+    transform: scale(.91) rotateX(9deg) rotateY(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0) rotateY(0);
+  }
+}
+@keyframes mandala-align {
+  0% {
+    opacity:0;
+    transform:translateZ(var(--depth)) rotateX(var(--pitch)) rotateY(var(--yaw)) rotateZ(var(--spin-from)) scale(.65);
+  }
+  22% {
+    opacity:1;
+  }
+  100% {
+    opacity:1;
+    transform:translateZ(var(--rise)) rotateX(0) rotateY(0) rotateZ(var(--spin-to)) scale(1);
+  }
+}
+@keyframes mandala-draw {
+  to {
+    stroke-dashoffset:0;
+  }
+}
+@keyframes mandala-awaken {
+  0% {
+    opacity:0;
+    transform:translate(-50%,-50%) translateZ(40px) scale(.3)
+  }
+  65% {
+    opacity:.55;
+    transform:translate(-50%,-50%) translateZ(40px) scale(.8)
+  }
+  100% {
+    opacity:1;
+    transform:translate(-50%,-50%) translateZ(40px) scale(1.25)
+  }
+}
+@keyframes mandala-spark {
+  0% {
+    opacity:0;
+    transform:translate3d(0,15px,0) scale(.3)
+  }
+  50% {
+    opacity:.9
+  }
+  100% {
+    opacity:.5;
+    transform:translate3d(0,-20px,0) scale(1)
+  }
+}
+@keyframes mandala-caption-in {
+  from {
+    opacity:0;
+    transform:translateY(9px)
+  }
+  to {
+    opacity:1;
+    transform:none
+  }
+}
+/* The new page is already underneath the portal when its luminous iris opens.
+   Mask support gives a true circular window; fade remains a safe fallback. */
+.mandala-portal.is-revealing .mandala-backdrop {
+  mask-image: radial-gradient(circle at center, transparent var(--mandala-aperture), #000 calc(var(--mandala-aperture) + 2px));
+  -webkit-mask-image: radial-gradient(circle at center, transparent var(--mandala-aperture), #000 calc(var(--mandala-aperture) + 2px));
+  animation: mandala-iris .83s cubic-bezier(.54,.01,.27,1) forwards;
+}
+.mandala-portal.is-revealing .mandala-assembly {
+  animation: mandala-flythrough .83s cubic-bezier(.48,.05,.24,1) forwards;
+}
+.mandala-portal.is-revealing .mandala-sparks,.mandala-portal.is-revealing .mandala-caption {
+  animation: mandala-disappear .34s ease-out forwards;
+}
+@keyframes mandala-iris {
+  0% {
+    --mandala-aperture:0px;
+    opacity:1
+  }
+  75% {
+    opacity:1
+  }
+  100% {
+    --mandala-aperture:95vmax;
+    opacity:0
+  }
+}
+@keyframes mandala-flythrough {
+  0% {
+    transform:translateZ(0) scale(1);
+    opacity:1
+  }
+  30% {
+    opacity:1
+  }
+  100% {
+    transform:translateZ(400px) scale(4.5) rotateZ(13deg);
+    opacity:0
+  }
+}
+@keyframes mandala-disappear {
+  to {
+    opacity:0;
+    transform:translateY(9px)
+  }
+}
+body.navigating .nav {
+  pointer-events:none;
+}
+body:not([data-route="home"]) #sponsor-ribbon {
+  display:none !important;
+}
+.sponsor-label {
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px!important;
+}
+.sponsor-label small {
+  display:block;
+  font-size:11px;
+  line-height:1.4;
+  letter-spacing:0;
+  max-width:180px;
+  color:#e1b8a4;
+  font-weight:400;
+}
+.sponsor-label .text-ornament {
+  display:none;
+}
+.footer[data-footer-page]:not([data-footer-page="home"]) .footer-top {
+  padding-bottom:25px;
+}
+.footer[data-footer-page]:not([data-footer-page="home"]) h2 {
+  font-size:clamp(34px,4.6vw,65px);
+}
+.footer[data-footer-page="events"],.footer[data-footer-page="cultural-events"],.footer[data-footer-page="technical-events"],.footer[data-footer-page="event-detail"] {
+  background:linear-gradient(115deg,#3b1b20,#25132b);
+}
+.footer[data-footer-page="proshows"],.footer[data-footer-page="artist-detail"] {
+  background:linear-gradient(115deg,#2c1936,#3c1827);
+}
+.footer[data-footer-page="accommodation"] {
+  background:linear-gradient(115deg,#302829,#233330);
+}
+.footer[data-footer-page="team"] {
+  background:linear-gradient(115deg,#381a2d,#52283a);
+}
+.category-event-card.event-pending {
+  border-color:#e4b47772;
+}
+.category-event-card.event-pending h4 {
+  color:#ffe1a8;
+  font-family:Georgia,serif;
+  line-height:1.15;
+  font-size:clamp(25px,3.3vw,40px);
+}
+@media (max-width:600px) {
+  .mandala-portal {
+    --mandala-size:min(91vw,64svh,430px);
+  }
+  .mandala-scene {
+    perspective:780px;
+  }
+  .sponsor-label small {
+    max-width:120px;
+    font-size:10px;
+  }
+  .mandala-caption {
+    bottom:10vh;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mandala-portal, .mandala-portal * {
+    animation:none !important;
+  }
+  .mandala-portal {
+    display:none!important;
+  }
+}

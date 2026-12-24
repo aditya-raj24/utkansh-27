@@ -1,0 +1,395 @@
+/* The star-night family tree, framed with the same painted-heritage palette. */
+.artist-trail {
+  --trail-gold:#f5ba70;
+  --trail-soft:#ffdca7;
+  --trail-gap:clamp(26px,8vw,120px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(54px,7vw,100px) var(--pad) clamp(46px,6vw,78px);
+  background:radial-gradient(ellipse at 50% 43%,#542343a8 0,#2d132e 56%,#25112b 100%);
+  border-bottom:1px solid #e5a87138
+}
+.artist-trail:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:url('/assets/colours.webp') center top/100% auto no-repeat;
+  opacity:.17;
+  mask-image:linear-gradient(#000 0%,transparent 62%);
+  pointer-events:none
+}
+.trail-header {
+  text-align:center;
+  margin:0 auto 38px;
+  max-width:1050px
+}
+.trail-header .eyebrow {
+  justify-content:center;
+  color:#ffd095;
+  gap:8px
+}
+.trail-header h2 {
+  font:400 clamp(37px,5.5vw,76px)/1.07 Georgia,serif;
+  letter-spacing:-.055em;
+  margin:12px 0 0;
+  color:#fff1db
+}
+.trail-header h2 em {
+  color:#ffc47d;
+  font-family:SerifDisplay,Georgia,serif
+}
+.trail-map {
+  max-width:min(100%,960px);
+  margin:auto
+}
+.trail-past {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--trail-gap)
+}
+.trail-card {
+  position:relative;
+  isolation:isolate;
+  display:block;
+  overflow:hidden;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1.45;
+  border-radius:42% 42% 12px 12px / 22% 22% 12px 12px;
+  background:#3b1740;
+  border:1px solid #e6b77da6;
+  box-shadow:0 14px 35px #11071470;
+  transition:transform .35s,box-shadow .35s,border-color .35s
+}
+.trail-card:after {
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid #ffd9a366;
+  border-radius:inherit;
+  z-index:3;
+  pointer-events:none
+}
+.trail-card img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+  z-index:-2;
+  transition:transform .6s,filter .6s;
+  filter:saturate(.9)
+}
+.trail-card:hover,.trail-card:focus-visible {
+  transform:translateY(-4px);
+  border-color:#ffdb9d;
+  box-shadow:0 0 30px #f6b86c30,0 14px 35px #160718a0;
+  outline:none
+}
+.trail-card:hover img {
+  transform:scale(1.045);
+  filter:saturate(1.1)
+}
+.trail-jubin img {
+  object-position:50% 32%
+}
+.trail-mohit img {
+  object-position:50% 30%
+}
+.trail-card-shade {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(0deg,#220b27fa 0%,#280d2bcb 22%,transparent 75%),linear-gradient(180deg,#1e0e25a3,transparent 35%)
+}
+.trail-year {
+  position:absolute;
+  top:21px;
+  left:50%;
+  transform:translateX(-50%);
+  display:block;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.10em;
+  color:#ffe6b8;
+  background:#321333d9;
+  border:1px solid #e4af75ac;
+  border-radius:99px;
+  padding:8px 13px
+}
+.trail-card-copy {
+  position:absolute;
+  bottom:23px;
+  left:23px;
+  right:20px;
+  color:#fff0d8
+}
+.trail-card-copy>span:first-child {
+  color:#ffd394;
+  font-weight:700;
+  letter-spacing:.10em;
+  font-size:12px
+}
+.trail-card-copy h3 {
+  font:400 clamp(28px,3.9vw,47px)/1.03 Georgia,serif;
+  letter-spacing:-.045em;
+  margin:7px 0 8px
+}
+.trail-action {
+  font-size:14px;
+  font-weight:700;
+  color:#f7d0a0;
+  display:inline-block;
+  border-bottom:1px solid #f7d0a079;
+  padding-bottom:2px
+}
+.trail-branches {
+  height:92px;
+  position:relative;
+  display:flex;
+  justify-content:center
+}
+.trail-bridge {
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc((100% + var(--trail-gap))/2);
+  height:44px;
+  border:2px solid var(--trail-gold);
+  border-top:none;
+  border-radius:0 0 22px 22px;
+  box-shadow:0 3px 9px #f8b56859;
+  filter:drop-shadow(0 0 5px #f7b66b60)
+}
+.trail-stem {
+  position:absolute;
+  height:49px;
+  width:2px;
+  top:43px;
+  background:var(--trail-gold);
+  box-shadow:0 0 9px #f6b96f
+}
+.trail-jewel {
+  font:normal 20px/1 Georgia,serif;
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translate(-50%,-50%);
+  color:#ffdbab;
+  text-shadow:0 0 10px #ffc789;
+  z-index:1
+}
+.trail-signal {
+  position:absolute;
+  bottom:-4px;
+  left:0;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff1bd;
+  box-shadow:0 0 13px 3px #ffbd75;
+  animation:trail-left 3s ease-in-out infinite;
+  opacity:0
+}
+.trail-signal.right {
+  left:auto;
+  right:0;
+  animation-name:trail-right;
+  animation-delay:.25s
+}
+@keyframes trail-left {
+  0% {
+    left:0;
+    opacity:0
+  }
+  18% {
+    opacity:1
+  }
+  70% {
+    left:50%;
+    opacity:1
+  }
+  90%,100% {
+    left:50%;
+    opacity:0
+  }
+}
+@keyframes trail-right {
+  0% {
+    right:0;
+    opacity:0
+  }
+  18% {
+    opacity:1
+  }
+  70% {
+    right:50%;
+    opacity:1
+  }
+  90%,100% {
+    right:50%;
+    opacity:0
+  }
+}
+.trail-center {
+  width:clamp(230px,49%,440px);
+  margin:0 auto;
+  aspect-ratio:1.75
+}
+.trail-mystery img {
+  object-position:44% 46%
+}
+.trail-mystery .trail-card-shade {
+  background:linear-gradient(0deg,#220b27f7 5%,#220b2765 58%,transparent),linear-gradient(90deg,#230a27c7,transparent 80%)
+}
+.trail-question {
+  position:absolute;
+  right:23px;
+  top:43%;
+  transform:translateY(-50%);
+  font:italic 400 clamp(60px,8vw,112px)/1 Georgia,serif;
+  color:#ffd58f95;
+  text-shadow:0 0 22px #f4bb72a1
+}
+.trail-continuation {
+  width:2px;
+  height:70px;
+  position:relative;
+  margin:auto;
+  background:linear-gradient(#efbd80,#ffdc95);
+  box-shadow:0 0 9px #ffc374
+}
+.trail-continuation .trail-jewel {
+  top:50%;
+  font-size:17px
+}
+.trail-pulse {
+  position:absolute;
+  left:-3px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#fff0b6;
+  box-shadow:0 0 12px 2px #ffc477;
+  animation:trail-down 3s linear infinite;
+  opacity:0
+}
+@keyframes trail-down {
+  0%,20% {
+    top:0;
+    opacity:0
+  }
+  30% {
+    opacity:1
+  }
+  70% {
+    top:calc(100% - 8px);
+    opacity:1
+  }
+  90%,100% {
+    top:calc(100% - 8px);
+    opacity:0
+  }
+}
+.trail-punjabi {
+  aspect-ratio:1.12;
+  max-width:440px
+}
+.trail-punjabi img {
+  object-position:center 39%
+}
+.trail-punjabi .trail-card-shade {
+  background:linear-gradient(0deg,#220b27fc 0%,#220b27df 18%,#220b274a 53%,transparent 75%),linear-gradient(180deg,#25112b9c,transparent 30%)
+}
+.trail-punjabi .trail-card-copy h3 {
+  font-size:clamp(28px,4vw,45px)
+}
+.trail-teaser-tag {
+  font-size:10px
+}
+.trail-disclaimer {
+  font-size:13px;
+  color:#e1bbc7;
+  text-align:center;
+  margin:22px auto 0;
+  max-width:460px;
+  line-height:1.5
+}
+@media(max-width:700px) {
+  .artist-trail {
+    --trail-gap:14px;
+    padding-inline:clamp(14px,4vw,28px)
+  }
+  .trail-header {
+    margin-bottom:28px
+  }
+  .trail-header .eyebrow {
+    font-size:11px
+  }
+  .trail-card {
+    aspect-ratio:.81
+  }
+  .trail-card-copy {
+    bottom:15px;
+    left:13px;
+    right:10px
+  }
+  .trail-card-copy>span:first-child {
+    font-size:10px;
+    letter-spacing:.06em
+  }
+  .trail-card-copy h3 {
+    font-size:clamp(23px,5vw,32px)
+  }
+  .trail-action {
+    font-size:12px
+  }
+  .trail-year {
+    font-size:10px;
+    padding:6px 9px;
+    top:14px
+  }
+  .trail-branches {
+    height:69px
+  }
+  .trail-bridge {
+    height:32px;
+    border-radius:0 0 16px 16px
+  }
+  .trail-stem {
+    top:31px;
+    height:38px
+  }
+  .trail-center {
+    width:min(83%,380px);
+    aspect-ratio:1.48
+  }
+  .trail-continuation {
+    height:55px
+  }
+  .trail-punjabi {
+    aspect-ratio:1.04
+  }
+  .trail-punjabi .trail-card-copy h3 {
+    font-size:clamp(27px,6vw,36px)
+  }
+  .trail-disclaimer {
+    font-size:12px
+  }
+  .trail-question {
+    right:17px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .trail-signal,.trail-pulse {
+    animation:none!important;
+    display:none
+  }
+  .trail-card:hover {
+    transform:none
+  }
+}

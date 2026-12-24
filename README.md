@@ -1,82 +1,67 @@
 # Utkansh ’27 — Colours to Culture
 
-Techno-cultural festival website for Dr. B. R. Ambedkar National Institute of Technology, Jalandhar (05–07 March 2027).
+Website project for the NIT Jalandhar techno-cultural festival, 05–07 March 2027. This repository contains the festival website, event management API, database migrations and tests. Festival programmes, artist announcements and partnerships are subject to official approval.
 
-This is the source baseline for the currently published website: <https://utkansh-2027-afterglow.piledsole256.chatgpt.site/>. Application source was exported from published Sites version 24 (source commit `2959b0b85156ca907df1b33b7b63ae8c3d04a91d`). The festival programme, lineup and other pending details require official approval.
+[Current published site](https://utkansh-2027-afterglow.piledsole256.chatgpt.site/)
 
-## Requirements
+## Getting started
 
-- Git
-- Node.js 22.13+ (Node.js 24 recommended; the test suite uses built-in `node:sqlite`)
-- A Cloudflare Worker-compatible host with a D1 database for the backend
-
-No npm packages are required by the existing build and test scripts.
-
-## Build and test locally
-
-Clone the private repository using your authorized GitHub account:
+Requirements: Git and Node.js 22.13 or newer (Node.js 24 recommended). The project uses built-in Node APIs, so no third-party npm dependencies are required.
 
 ```bash
 git clone https://github.com/aditya-raj24/utkansh-27.git
 cd utkansh-27
-node scripts/build.mjs
-node scripts/test.mjs
+npm run dev
 ```
 
-The build bundles the frontend assets and Worker handler into `dist/server/index.js`, and copies the Sites deployment manifest to `dist/.openai/hosting.json`. The tests use an isolated in-memory SQLite database and exercise routing, assets, event authorization, navigation and animation behavior.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The preview builds the Worker, serves every public route, and uses a disposable in-memory SQLite database. It stays on localhost; no real sign-in or admin identity is available. Stop it with Ctrl+C, then restart after edits.
 
-For a visual-only local preview, serve `web/` on localhost using a static server. For example, with Python installed:
+To build or run the regression suite:
 
 ```bash
-python -m http.server 8000 --directory web
+npm run build
+npm test
 ```
 
-Open <http://localhost:8000/>. Static hosting does not provide the Worker backend, D1, authentication, or direct deep-link routing; use a properly configured Worker-compatible development environment for full end-to-end testing.
+Build output is written to `dist/` and excluded from Git. Tests cover the event API, roles, published/draft visibility, page routing, assets, animation lifecycle, history restoration and responsive-motion behavior.
 
-## Project structure
+## Repository structure
 
-| Path | Purpose |
-| --- | --- |
-| `web/index.html` | Page markup and festival content |
-| `web/*.css` | Theme, responsive styles, cards, and transitions |
-| `web/*.js` | Navigation, history, animations, and event portal UI |
-| `web/assets/` | Images, logos, local fonts, and existing audio |
-| `worker/index.js` | Cloudflare Worker request handler and event management API |
-| `drizzle/` | Database migrations and migration journal |
-| `scripts/build.mjs` | Node-based Worker and asset build |
-| `scripts/test.mjs` | Automated regression tests |
-| `.openai/hosting.json` | Existing ChatGPT Sites project identity and bindings |
+```text
+utkansh-27/
+├── frontend/
+│   ├── index.html          # Document shell and section includes
+│   ├── partials/           # Home, events, proshows, stay, team, shared UI
+│   ├── styles/             # Site styling and animations
+│   ├── scripts/            # Navigation, events, motion and history
+│   └── assets/             # Images, logos, fonts and existing audio
+├── backend/
+│   └── worker.js           # HTTP request handler and festival API
+├── database/
+│   └── migrations/        # Versioned SQL and migration journal
+├── scripts/
+│   ├── build.mjs           # Assemble HTML and bundle the Worker
+│   └── preview.mjs         # Local public preview server
+├── tests/
+│   └── regression.test.mjs
+├── docs/
+│   └── architecture.md
+├── .openai/
+│   └── hosting.json        # Existing Sites hosting configuration
+├── CONTRIBUTING.md
+└── package.json
+```
 
-## Deployment and security
-
-The deployed version uses ChatGPT Sites, a Cloudflare Worker-compatible runtime, a D1 binding named `DB`, and the host's authenticated identity headers. For a new database, apply the SQL migrations in `drizzle/` in numeric order (use the migration tooling of the target host; statements are separated by SQL comments).
-
-Set `FEST_ADMIN_EMAIL` through the host's runtime secret/environment configuration, not in Git. The project relies on a trusted hosting authentication layer providing `oai-authenticated-user-id` and `oai-authenticated-user-email`. If moving to the college's infrastructure or another host, **implement and verify a trusted authentication gateway that strips caller-supplied identity headers and supplies its own verified identity before exposing the portal APIs**. Simply hosting the Worker publicly with those headers accepted from arbitrary clients is unsafe.
-
-Database contents, user records, runtime secrets, and Git credentials are not exported. The database schema is included. The existing Sites project identifier is configuration, not a credential. GitHub pushes alone do not deploy the current ChatGPT Site or college domain; deployment is a separate, approved step.
-
-Existing photos, college/sponsor marks, fonts and audio are retained from the current website source. Confirm the rights and permissions for each asset before making the repository or a college deployment public. Past artists and sponsor imagery are not confirmations of the 2027 programme.
+The build assembles the HTML partials and preserves the original public asset URLs (for example, `/motion.js`, `/style.css`, and `/assets/...`). Change the relevant partial, not generated HTML in `dist/`. See [architecture notes](docs/architecture.md) for the request flow, auth assumptions and responsibilities of each file.
 
 ## Team workflow
 
-- `main` is the stable base/production source. The initial import is the only planned direct push to it.
-- Start each independent change from the latest `main` and use a descriptive branch, e.g. `feature/event-registration`, `feature/home-animation`, or `fix/mobile-layout`.
+`main` contains the stable base code. Each teammate works in a dedicated feature or fix branch from the latest main, tests their changes, opens a pull request and waits for the project lead's approval. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-```bash
-git switch main
-git pull --ff-only origin main
-git switch -c feature/your-change
-# Make and test changes.
-node scripts/build.mjs
-node scripts/test.mjs
-git add .
-git commit -m "Describe your change"
-git push -u origin feature/your-change
-```
+## Production configuration
 
-- Open a pull request from your branch into `main`.
-- Before merging, fetch the latest main changes (`git fetch origin`, then `git merge origin/main` on the feature branch), resolve conflicts, re-run tests, and manually check the preview.
-- An absence of merge conflicts does not guarantee a working application. The project lead reviews the code and preview, then explicitly approves merging. Do not force-push shared branches or merge unapproved changes.
-- Deploy the approved version separately. Delete the feature branch after its approved merge if no longer needed.
-- Recommend protecting `main` with required pull requests and review, subject to GitHub plan and repository permissions. The README documents the workflow; it is not branch protection itself.
+The current deployment uses a Cloudflare Worker-compatible runtime through ChatGPT Sites, a D1 binding named `DB`, and a trusted hosting authentication layer. Apply the database migrations in numeric order. Configure `FEST_ADMIN_EMAIL` through runtime environment/secrets, never commit it.
 
+If migrating to the college domain or another host, configure a trusted authentication gateway that strips caller-provided identity headers and supplies its own verified identity. Do not expose the management API on an unauthenticated Worker that trusts arbitrary `oai-authenticated-user-id` and `oai-authenticated-user-email` headers.
+
+GitHub pushes do not automatically deploy the live website. Deployment is a separate, approved action. Database records, user data, runtime secrets and Git credentials are not included. Confirm redistribution rights for existing photos, college and sponsor logos, fonts and audio before publishing the repository or deploying publicly.
