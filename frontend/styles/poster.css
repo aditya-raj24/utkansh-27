@@ -1,0 +1,312 @@
+/* Reference-inspired poster: preserve live, accessible text and official
+   emblems rather than stretching or displaying screenshot viewer chrome. */
+#home.hero {
+  background:#3c1d3c;
+  isolation:isolate;
+  min-height:650px;
+  height:100vh;
+  height:100svh;
+  max-height:1150px;
+  color:#421c25;
+  position:relative;
+  overflow:hidden;
+}
+#home .hero-art {
+  inset:0;
+  background-image:url('/assets/heritage-poster.webp');
+  background-size:cover;
+  background-position:50% 50%;
+  animation:none;
+  transform:none;
+}
+#home .hero-field,#home .grain {
+  display:none
+}
+#home .hero-shade {
+  background:radial-gradient(ellipse at 50% 47%,#ffe8b32a 0%,#ffe1a214 40%,transparent 68%);
+  pointer-events:none
+}
+#home .hero-content {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:min(88%,1020px);
+  max-width:100%;
+  min-width:0;
+  margin:auto;
+  padding:clamp(70px,11vh,120px) 0 clamp(100px,15vh,165px);
+  transform:none;
+  position:relative;
+  z-index:2;
+}
+#home .poster-emblems {
+  display:flex;
+  gap:clamp(14px,2.35vw,34px);
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  max-width:100%;
+  margin:0 0 clamp(12px,2.5vh,28px);
+  position:relative;
+  line-height:1;
+}
+#home .poster-emblems .hero-emblem {
+  width:clamp(49px,5.8vw,82px);
+  height:clamp(49px,5.8vw,82px);
+  flex-basis:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 1px 2px #ffe9ad55)
+}
+#home .poster-emblems .festival-emblem {
+  width:clamp(50px,5.5vw,79px);
+  height:clamp(50px,5.5vw,79px)
+}
+#home .hero-presenter {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+#home h1.heritage-title {
+  color:#401922;
+  gap:0;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(52px,10.6vw,147px);
+  font-weight:700;
+  letter-spacing:-.095em;
+  line-height:.95;
+  margin:0 0 clamp(7px,1.4vh,17px);
+  padding:0;
+  text-shadow:none;
+  transform:none;
+  animation:title-float 5.5s ease-in-out infinite;
+}
+#home h1.heritage-title .heritage-word>span {
+  color:#401922!important;
+  -webkit-text-fill-color:#401922!important;
+  -webkit-text-stroke:0!important;
+  background:none!important;
+  text-shadow:0 1px 0 #f9b87c,0 3px 0 #57223435;
+  filter:none!important;
+  font-family:SerifDisplay,Georgia,'Times New Roman',serif;
+  font-style:italic;
+  font-weight:400;
+  letter-spacing:-.11em;
+}
+#home h1.heritage-title .heritage-word>span:first-child {
+  font-size:1.17em;
+  letter-spacing:-.12em
+}
+#home h1.heritage-title .heritage-year {
+  color:#541e2c!important;
+  -webkit-text-fill-color:#541e2c!important;
+  background:none!important;
+  -webkit-text-stroke:0!important;
+  font-family:SerifDisplay,Georgia,serif;
+  font-size:clamp(32px,5.7vw,86px);
+  font-style:italic;
+  font-weight:400;
+  margin-left:clamp(4px,1.2vw,12px);
+  align-self:flex-start;
+  transform:translateY(-.10em);
+  text-shadow:0 1px 0 #ffd292;
+  filter:none;
+}
+#home h1.heritage-title:after {
+  display:none
+}
+#home .hero-line {
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(21px,3.1vw,43px);
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  margin:0;
+  color:#461d25;
+  text-shadow:0 1px #ffd291;
+  max-width:100%;
+  line-height:1.1;
+}
+#home .hero-divider {
+  width:min(31%,315px);
+  margin:clamp(8px,1.1vh,13px) 0;
+  position:relative;
+  height:6px
+}
+#home .hero-divider:before,#home .hero-divider:after {
+  background:#6a2b31
+}
+#home .hero-divider .text-ornament {
+  background:#6a2b31
+}
+#home .hero-date {
+  color:#431d24;
+  font-weight:700;
+  font-size:clamp(15px,2vw,26px);
+  letter-spacing:.015em;
+  margin:0
+}
+#home .hero-date sup {
+  font-size:.54em;
+  vertical-align:super
+}
+#home .hero-links {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(10px,1.7vw,22px);
+  margin:clamp(12px,2.4vh,25px) 0 0
+}
+#home .hero-links .heritage-enter {
+  color:#fff3db;
+  background:#492135;
+  border-color:#dba46d;
+  box-shadow:0 4px 18px #411e2833
+}
+#home .hero-links .hero-secondary {
+  color:#431b25;
+  border-color:#431b25
+}
+@media(min-width:1500px) {
+  #home .hero-content {
+    padding-bottom:clamp(100px,16vh,180px)
+  }
+}
+@media(max-width:850px) {
+  #home h1.heritage-title {
+    font-size:clamp(45px,12vw,105px)
+  }
+  #home h1.heritage-title .heritage-year {
+    font-size:clamp(30px,6.5vw,65px)
+  }
+}
+@media(max-width:600px) {
+  #home.hero {
+    min-height:570px;
+    height:100vh;
+    height:100svh
+  }
+  #home .hero-art {
+    background-image:url('/assets/heritage-poster-mobile.webp');
+    background-position:center;
+    background-size:cover
+  }
+  #home .hero-shade {
+    background:radial-gradient(ellipse at center,#ffe3ae35,transparent 75%)
+  }
+  #home .hero-content {
+    width:95%;
+    padding:70px 6px 100px
+  }
+  #home .poster-emblems {
+    gap:16px;
+    margin-bottom:18px
+  }
+  #home .poster-emblems .hero-emblem {
+    width:54px;
+    height:54px
+  }
+  #home h1.heritage-title {
+    font-size:clamp(36px,11.6vw,72px);
+    margin-bottom:13px
+  }
+  #home h1.heritage-title .heritage-year {
+    font-size:clamp(23px,6.1vw,42px);
+    margin-left:4px
+  }
+  #home .hero-line {
+    font-size:clamp(17px,4.85vw,29px);
+    letter-spacing:.015em
+  }
+  #home .hero-links .heritage-enter,#home .hero-links .hero-secondary {
+    font-size:12px;
+    min-height:40px;
+    padding:9px 12px
+  }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  #home.hero {
+    min-height:420px
+  }
+  #home .hero-content {
+    padding:70px 0 55px
+  }
+  #home .poster-emblems {
+    margin-bottom:8px
+  }
+  #home .poster-emblems .hero-emblem {
+    width:43px;
+    height:43px
+  }
+  #home h1.heritage-title {
+    font-size:clamp(43px,9vw,80px)
+  }
+  #home .hero-line {
+    font-size:21px
+  }
+  #home .hero-links {
+    margin-top:8px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #home h1.heritage-title {
+    animation:none!important;
+    transform:none!important
+  }
+}
+@media(forced-colors:active) {
+  #home h1.heritage-title .heritage-word>span,#home h1.heritage-title .heritage-year {
+    color:CanvasText!important;
+    -webkit-text-fill-color:CanvasText!important;
+    text-shadow:none
+  }
+}
+/* DJ details stay in the existing Mega Star route, not a fabricated lineup. */
+.dj-nights-feature {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(20px,4vw,62px);
+  align-items:center;
+  margin-top:clamp(35px,6vw,85px);
+  border:1px solid #d6a16b69;
+  border-radius:24px;
+  overflow:hidden;
+  background:linear-gradient(125deg,#281331,#512840);
+  scroll-margin-top:85px;
+}
+.dj-nights-photo {
+  height:clamp(230px,34vw,420px);
+  overflow:hidden
+}
+.dj-nights-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover
+}
+.dj-nights-copy {
+  padding:clamp(24px,4vw,55px) clamp(24px,4vw,55px) clamp(24px,4vw,55px) 0
+}
+.dj-nights-copy h2 {
+  margin:10px 0 16px
+}
+.dj-pending {
+  font-family:Georgia,serif;
+  font-size:clamp(23px,3vw,36px);
+  color:#ffe1a7;
+  margin:20px 0 10px
+}
+@media(max-width:680px) {
+  .dj-nights-feature {
+    grid-template-columns:1fr;
+    gap:0
+  }
+  .dj-nights-copy {
+    padding:24px
+  }
+  .dj-nights-photo {
+    height:240px
+  }
+}

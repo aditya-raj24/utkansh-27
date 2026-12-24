@@ -1,0 +1,251 @@
+/* Sandstone and brass inspired by carved haveli gateways and floral jaali. */
+.heritage-gateway {
+  position:fixed;
+  inset:0;
+  z-index:149;
+  overflow:hidden;
+  isolation:isolate;
+  perspective:1200px;
+  perspective-origin:50% 50%;
+  opacity:0;
+  transition:opacity .36s ease;
+  pointer-events:auto;
+  --metal:linear-gradient(110deg,#825124 0%,#e5af62 22%,#ffe7a6 42%,#b37c3c 64%,#f5c77c 84%,#70401b 100%);
+}
+.heritage-gateway.gateway-covered {
+  opacity:1
+}
+body.gateway-navigating {
+  overflow:hidden
+}
+.heritage-gateway.gateway-finished {
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease
+}
+.gateway-door {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50.15%;
+  overflow:hidden;
+  backface-visibility:hidden;
+  background:
+  linear-gradient(90deg,#10070c9e,transparent 18%,#ffb26418 55%,#1b090d85),
+  repeating-linear-gradient(91deg,#ffb96609 0 1px,transparent 1px 25px,#19070d30 25px 27px),
+  radial-gradient(ellipse at 50% 40%,#793b40,#431a34 65%,#26101f);
+  border-block:clamp(8px,1.6vw,24px) solid #b57b3b;
+  border-image:var(--metal) 1;
+  box-shadow:inset 0 0 55px #10050bd9;
+  will-change:transform;
+  transition:transform 1.48s cubic-bezier(.58,.02,.22,1),filter 1.48s ease,opacity 1.48s ease;
+}
+.gateway-left {
+  left:0;
+  transform-origin:0 50%;
+  border-right:3px solid #d09b55
+}
+.gateway-right {
+  right:0;
+  transform-origin:100% 50%;
+  border-left:3px solid #d09b55
+}
+.gateway-panel {
+  position:absolute;
+  inset:3.3% clamp(9px,3vw,48px);
+  border:clamp(4px,.85vw,12px) double #d4a15f;
+  border-radius:48% 48% 6px 6px / 22% 22% 6px 6px;
+  box-shadow:inset 0 0 0 5px #2d1226,inset 0 0 0 7px #aa713d,inset 0 0 34px #150610,0 0 0 2px #2b1120,0 0 0 4px #b47543;
+  background:linear-gradient(180deg,#b1704020,#602b3600 45%,#bf84502c);
+  overflow:hidden;
+}
+.gateway-panel:before,.gateway-panel:after {
+  content:"";
+  position:absolute;
+  inset:3.3% 5%;
+  border:2px solid #e9bc7777;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.gateway-panel:after {
+  inset:6% 9%;
+  border:1px dashed #f1bf78a3
+}
+.gateway-jaali {
+  position:absolute;
+  inset:8% 11% 17%;
+  border-radius:50% 50% 4px 4px / 20% 20% 4px 4px;
+  background-color:#4f2031;
+  background-image:
+ radial-gradient(ellipse at 50% 0%,transparent 53%,#c38a4c 55% 58%,transparent 60%),
+ radial-gradient(ellipse at 0% 50%,transparent 53%,#e1aa64 55% 58%,transparent 60%),
+ radial-gradient(ellipse at 100% 50%,transparent 53%,#e1aa64 55% 58%,transparent 60%),
+ radial-gradient(ellipse at 50% 100%,transparent 53%,#c38a4c 55% 58%,transparent 60%),
+ radial-gradient(circle,#ffd68e 0 3%,#8f552d 4% 7%,transparent 9%);
+  background-size:clamp(30px,5vw,70px) clamp(30px,5vw,70px);
+  box-shadow:inset 0 0 45px #180710af;
+  opacity:.86;
+}
+.gateway-carving {
+  position:absolute;
+  left:50%;
+  top:42%;
+  width:62%;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(45deg);
+  border:5px double #eebd7b;
+  outline:1px solid #b67b41;
+  border-radius:40%;
+  background:
+ radial-gradient(circle,#f4d48f 0 3%,#b6793b 4% 8%,#452034 9% 21%,#c48c53 22% 24%,transparent 25%),
+ repeating-conic-gradient(from 0deg,#a56a3a 0deg 2deg,#eac184 2deg 7deg,#632b3a 7deg 15deg,#9c573a 15deg 22.5deg);
+  box-shadow:0 0 0 5px #491c2d,0 0 0 7px #a66c3d,0 15px 36px #15070db8;
+}
+.gateway-studs {
+  position:absolute;
+  left:9%;
+  right:9%;
+  bottom:5%;
+  height:8%;
+  background:radial-gradient(circle,#fff0b4 0 8%,#cc904b 9% 15%,#5a2e24 16% 20%,transparent 22%) 0 50%/clamp(20px,3.5vw,44px) 100% repeat-x;
+  border-block:3px double #c89150;
+}
+.gateway-ring {
+  position:absolute;
+  top:56%;
+  width:clamp(23px,4.3vw,58px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:clamp(4px,.75vw,9px) solid #e4b56d;
+  box-shadow:0 0 0 2px #794421,inset 0 0 0 2px #88512b,0 6px 10px #16070c;
+  background:#43202c33
+}
+.gateway-left .gateway-ring {
+  right:2%
+}
+.gateway-right .gateway-ring {
+  left:2%
+}
+.gateway-seal {
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:47%;
+  width:clamp(90px,15vw,166px);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  border:6px double #ffdb9a;
+  border-radius:50%;
+  background:radial-gradient(circle,#f8d29a,#b67b43 78%,#6c3529);
+  box-shadow:0 0 0 6px #5c2b2c,0 0 0 8px #d9a461,0 14px 30px #1808119c;
+  transition:opacity .3s,transform .6s;
+  pointer-events:none;
+}
+.gateway-seal img {
+  width:72%;
+  height:72%;
+  object-fit:contain;
+  mix-blend-mode:multiply
+}
+.gateway-seam {
+  position:absolute;
+  z-index:2;
+  top:0;
+  bottom:0;
+  width:4px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#ffefba;
+  box-shadow:0 0 25px 5px #ffd586;
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none
+}
+.gateway-opening .gateway-left {
+  transform:translateX(-105%) rotateY(36deg);
+  filter:brightness(.76)
+}
+.gateway-opening .gateway-right {
+  transform:translateX(105%) rotateY(-36deg);
+  filter:brightness(.76)
+}
+.gateway-opening .gateway-seal {
+  opacity:0;
+  transform:translate(-50%,-50%) scale(1.18)
+}
+.gateway-opening .gateway-seam {
+  animation:gateway-light .86s ease-out both
+}
+.gateway-petals {
+  position:absolute;
+  inset:0;
+  z-index:4;
+  pointer-events:none;
+  overflow:hidden
+}
+.gateway-petals i {
+  position:absolute;
+  top:-6%;
+  left:var(--x);
+  width:var(--size);
+  height:calc(var(--size)*1.5);
+  border-radius:80% 15% 65% 25%;
+  background:linear-gradient(135deg,#ffd68a,#ea8a37 75%,#b9533d);
+  box-shadow:0 0 5px #ffc15d77;
+  opacity:0
+}
+.gateway-petals i:nth-child(3n) {
+  background:linear-gradient(120deg,#ffd2c9,#e76a87 75%,#ab3d6b)
+}
+.gateway-opening .gateway-petals i {
+  animation:gateway-petal 1.5s var(--delay) cubic-bezier(.26,.38,.6,1) both
+}
+@keyframes gateway-light {
+  0% {
+    opacity:.85
+  }
+  100% {
+    opacity:0;
+    transform:translateX(-50%) scaleX(28)
+  }
+}
+@keyframes gateway-petal {
+  0% {
+    opacity:0;
+    transform:translate3d(0,-8vh,0) rotate(0)
+  }
+  15% {
+    opacity:.92
+  }
+  75% {
+    opacity:.85
+  }
+  100% {
+    opacity:0;
+    transform:translate3d(var(--drift),105vh,0) rotate(var(--spin))
+  }
+}
+@media(max-width:600px) {
+  .heritage-gateway {
+    perspective:650px
+  }
+  .gateway-panel {
+    inset:5% 10px
+  }
+  .gateway-carving {
+    width:75%
+  }
+  .gateway-jaali {
+    inset:7% 11% 16%
+  }
+  .gateway-ring {
+    top:54%
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .heritage-gateway {
+    display:none!important
+  }
+}
