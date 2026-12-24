@@ -1,10 +1,10 @@
 # Database
 
-The production backend uses Cloudflare D1 (SQLite), bound as `DB`.
+The local backend uses SQLite with a disposable in-memory database. The same SQL schema can be applied to a persistent SQLite-compatible database when deployment infrastructure is selected.
 
-Apply the SQL migrations in `migrations/` in numeric order using the host's migration tools. The migration journal is in `migrations/meta/`.
+Apply the migrations in `migrations/` in numeric order.
 
 - `0000_event_portal.sql`: club memberships, event drafts and published events.
-- `0001_festival_notifications.sql`: schema reserved for festival update subscriptions.
+- `0001_festival_notifications.sql`: schema reserved for future festival subscriptions.
 
-Do not commit database exports, student records, account credentials, or local SQLite files. Unit tests use isolated, in-memory SQLite.
+Keep existing migration identifiers and history intact. Do not commit database exports, student records, credentials or local database files.

@@ -119,7 +119,7 @@
     updates: {
       tag: 'UTKANSH 2027 · CONCEPT',
       title: 'Stay in the loop.',
-      desc: 'The official dates, registration and new headliner have not been announced. This prototype does not collect personal information.',
+      desc: 'The official dates, registration and new headliner have not been announced. Registration details will be shared by the festival team.',
       source: '<a class="pill light" href="https://www.utkansh.com/" target="_blank" rel="noopener">Visit official website</a>'
     }
   };

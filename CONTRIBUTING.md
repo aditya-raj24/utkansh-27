@@ -26,7 +26,7 @@
 
 - Use two-space indentation, meaningful names and small functions.
 - Keep public routes and accessibility behavior stable unless the issue requests a change.
-- Put markup in the corresponding frontend partial; use styles for appearance and scripts for behavior.
+- Put markup in frontend/src/partials; use styles for appearance and scripts for behavior.
 - Keep database migrations additive and ordered. Never silently modify deployed migration history.
 - Explain *why* a non-obvious decision exists rather than commenting every line.
 - Do not commit credentials, production records, generated builds or dependency directories.

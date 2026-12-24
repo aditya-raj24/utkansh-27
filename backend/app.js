@@ -1,4 +1,21 @@
-// Festival Worker: trusted host identity, event access control, API routing and public assets.
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Festival API and static routes. Authentication is supplied only by a
+// verified, server-side identity adapter; it is not inferred from headers.
+const defaultAssetsDirectory = fileURLToPath(new URL('../frontend/dist/', import.meta.url));
+const contentTypes = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.ttf': 'font/ttf',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.mp3': 'audio/mpeg',
+};
 const json = (data, status = 200) => new Response(JSON.stringify(data), {status, headers: {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
@@ -18,12 +35,17 @@ function safeUrl(value) {
     return ''
   }
 }
-function identity(req) {
-  const id = req.headers.get('oai-authenticated-user-id'), email = normalizeEmail(req.headers.get('oai-authenticated-user-email'));
-  return id && email ? {id, email} : null
+async function identity(req, env) {
+  if (typeof env.authenticate !== 'function') return null;
+  // The adapter must validate the session/token with the chosen provider.
+  // Caller-controlled email or user ID headers are never accepted.
+  const user = await env.authenticate(req);
+  const id = tidy(user?.id, 250);
+  const email = normalizeEmail(user?.email);
+  return id && emailRe.test(email) ? { id, email } : null;
 }
 async function getSession(req, env) {
-  const user = identity(req);
+  const user = await identity(req, env);
   if (!user) return {role: 'visitor', club: null};
   const admins = String(env.FEST_ADMIN_EMAIL || '').split(',').map(normalizeEmail).filter(Boolean);
   if (admins.includes(user.email)) return {role: 'admin', email: user.email, club: null, id: user.id};
@@ -156,31 +178,45 @@ async function api(req, env, path) {
   }
   return json({error: 'Not found.'}, 404)
 }
-export default {async fetch(request, env) {
-  const url = new URL(request.url);
-  const p = url.pathname;
-  if (p.startsWith('/api/')) {
-    try {
-      if (!['GET', 'HEAD'].includes(request.method)) {
-        const n = Number(request.headers.get('content-length') || 0);
-        if (n > 260000) return json({error: 'Event content is too large.'}, 413)
+export function createApp({ assetsDirectory = defaultAssetsDirectory } = {}) {
+  const root = path.resolve(assetsDirectory);
+  return {
+    async fetch(request, env = {}) {
+      const url = new URL(request.url);
+      const p = url.pathname;
+      if (p.startsWith('/api/')) {
+        try {
+          if (!['GET', 'HEAD'].includes(request.method)) {
+            const n = Number(request.headers.get('content-length') || 0);
+            if (n > 260000) return json({error: 'Event content is too large.'}, 413)
+          }
+          return await api(request, env, p)
+        } catch (e) {
+          console.error('Festival API error', e?.message);
+          return json({error: 'The festival service could not complete this request.'}, 500)
+        }
       }
-      return await api(request, env, p)
-    } catch (e) {
-      console.error('Festival API error', e?.message);
-      return json({error: 'The festival service could not complete this request.'}, 500)
-    }
-  }
-  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', {status: 405});
-  const isPage = ['/', '/home', '/experience', '/events', '/proshows', '/reveal', '/accommodation', '/sponsors', '/about', '/developers', '/team', '/updates', '/portal'].includes(p) || /^\/events\/[A-Za-z0-9-]+$/.test(p) || /^\/proshows\/(mohit|jubin)$/.test(p);
-  const key = isPage ? '/index.html' : p;
-  const item = ASSETS[key];
-  if (!item) return new Response('Not found', {status: 404});
-  const headers = {
-    'Content-Type': item[0],
-    'Cache-Control': key === '/index.html' ? 'no-cache' : 'public, max-age=3600',
-    'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'strict-origin-when-cross-origin'
+      if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', {status: 405});
+      const isPage = ['/', '/home', '/experience', '/events', '/proshows', '/reveal', '/accommodation', '/sponsors', '/about', '/developers', '/team', '/updates', '/portal'].includes(p) || /^\/events\/[A-Za-z0-9-]+$/.test(p) || /^\/proshows\/(mohit|jubin)$/.test(p);
+      const key = isPage ? '/index.html' : p;
+      const filename = path.resolve(root, '.' + key);
+      if (!filename.startsWith(root + path.sep)) return new Response('Not found', { status: 404 });
+      try {
+        const content = await readFile(filename);
+        const headers = {
+          'Content-Type': contentTypes[path.extname(filename)] || 'application/octet-stream',
+          'Cache-Control': key === '/index.html' ? 'no-cache' : 'public, max-age=3600',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        };
+        return new Response(request.method === 'HEAD' ? null : content, { headers });
+      } catch (error) {
+        if (['ENOENT', 'ENOTDIR', 'EISDIR'].includes(error.code)) {
+          return new Response('Not found', { status: 404 });
+        }
+        console.error('Static asset error:', error.message);
+        return new Response('Unable to serve this resource.', { status: 500 });
+      }
+    },
   };
-  return new Response(request.method === 'HEAD' ? null : Uint8Array.from(atob(item[1]), c => c.charCodeAt(0)), {headers});
-}};
+}

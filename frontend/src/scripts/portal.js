@@ -185,7 +185,10 @@
       session = await api('/api/session');
       $('#portal-role').textContent = session.role === 'admin' ? 'Festival admin' : session.role === 'president' ? 'Club president' : session.role === 'viewer' ? 'Viewer' : 'Guest';
       if (!['admin', 'president'].includes(session.role)) {
-        main.innerHTML = '<div class="portal-login"><h2 id="portal-heading">Club president access</h2><p>' + esc(session.role === 'visitor' ? 'Sign in with your ChatGPT account. Presidents must be assigned by the festival administrator.' : 'Your signed-in email has not been assigned to a club. Ask the festival administrator to add your exact sign-in email.') + '</p><a class="pill light" href="/signin-with-chatgpt?return_to=%2Fportal" target="_top">Sign in with ChatGPT</a></div>';
+        const message = session.role === 'visitor'
+          ? 'Club account sign-in is not available yet. Official access details will be shared by the festival team.'
+          : 'Your signed-in email has not been assigned to a club. Ask the festival administrator to add your account.';
+        main.innerHTML = '<div class="portal-login"><h2 id="portal-heading">Club president access</h2><p>' + esc(message) + '</p><a class="pill light" href="/events">Explore events</a></div>';
         return
       }
       await loadManaged();
@@ -219,7 +222,7 @@
   }
   function renderMembers() {
     const work = $('#portal-work');
-    work.innerHTML = '<h3>President assignments</h3><div class="membership-info">Assign a president’s exact ChatGPT sign-in email to a club. No email is sent by this form. The president must sign in with their assigned email.</div><form class="member-form" id="member-form"><label class="field"><span>Club name</span><input name="club" required maxlength="100" placeholder="Music Club"></label><label class="field"><span>President email</span><input type="email" name="email" required maxlength="254" placeholder="president@example.com"></label><button type="submit" class="pill light">Assign president</button></form><div>' + (!members.length ? '<p>No president assignments yet.</p>' : members.map((m, i) => '<div class="member-row"><div><strong>' + esc(m.club) + '</strong><span>' + esc(m.email) + '</span></div><button data-remove-member="' + i + '">Revoke role</button></div>').join('')) + '</div>';
+    work.innerHTML = '<h3>President assignments</h3><div class="membership-info">Assign a president’s exact verified sign-in email to a club. No email is sent by this form. The president must sign in with their assigned email.</div><form class="member-form" id="member-form"><label class="field"><span>Club name</span><input name="club" required maxlength="100" placeholder="Music Club"></label><label class="field"><span>President email</span><input type="email" name="email" required maxlength="254" placeholder="president@example.com"></label><button type="submit" class="pill light">Assign president</button></form><div>' + (!members.length ? '<p>No president assignments yet.</p>' : members.map((m, i) => '<div class="member-row"><div><strong>' + esc(m.club) + '</strong><span>' + esc(m.email) + '</span></div><button data-remove-member="' + i + '">Revoke role</button></div>').join('')) + '</div>';
     $('#member-form').onsubmit = async e => {
       e.preventDefault();
       const b = Object.fromEntries(new FormData(e.target));

@@ -1,48 +1,32 @@
 import assert from 'node:assert/strict';
-import {DatabaseSync} from 'node:sqlite';
 import vm from 'node:vm';
-import {readFile} from 'node:fs/promises';
+import { createApp } from '../backend/app.js';
+import { createDatabase } from '../backend/database.js';
 // Formatting is not an application contract. Normalize whitespace for legacy
 // source-shape assertions; VM execution below still uses the actual scripts.
 const compactJS = source => source.replace(/\s*([=,:;\[\]{}()?!&|<>+*])\s*/g, '$1');
 const compactCSS = source => source.replace(/;\s+/g, ';').replace(/\{\s+/g, '{');
-const sql = new DatabaseSync(':memory:');
-sql.exec((await readFile('database/migrations/0000_event_portal.sql', 'utf8')).replaceAll('--> statement-breakpoint', ''));
-const DB = {prepare(q) {
-  let vals = [];
-  const p = sql.prepare(q);
-  return {
-    bind(...v) {
-      vals = v;
-      return this
-    },
-    async first() {
-      return p.get(...vals) || null
-    },
-    async all() {
-      return {results: p.all(...vals)}
-    },
-    async run() {
-      return p.run(...vals)
-    }
-  }
-}};
-const env = {DB, FEST_ADMIN_EMAIL: 'owner@example.test'};
-const code = await readFile('dist/server/index.js', 'utf8');
-const app = (await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'))).default;
+const DB = await createDatabase();
+const env = { DB, FEST_ADMIN_EMAIL: 'owner@example.test' };
+const app = createApp();
 const req = async(path, email, method = 'GET', body) => {
   const headers = {
     'Content-Type': 'application/json',
     'X-Fest-Request': '1',
     'Origin': 'https://example.test'
   };
-  if (email) {
-    headers['oai-authenticated-user-id'] = 'id-' + email;
-    headers['oai-authenticated-user-email'] = email
-  }
-  const r = await app.fetch(new Request('https://example.test' + path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body)}), env);
+  const request = new Request('https://example.test' + path, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  // Inject a verified identity from the server context, not from HTTP input.
+  const authenticate = async () => email ? { id: 'id-' + email, email } : null;
+  const r = await app.fetch(request, { ...env, authenticate });
   return {status: r.status, data: await r.json()}
 };
+const anonymous = await app.fetch(new Request('https://example.test/api/session', {
+  headers: { 'x-user-id': 'fake-admin', 'x-user-email': 'owner@example.test' }
+}), env);
+assert.equal((await anonymous.json()).role, 'visitor');
 assert.equal((await req('/api/session', 'owner@example.test')).data.role, 'admin');
 assert.equal((await req('/api/session', 'a@example.test')).data.role, 'viewer');
 for (const [email, club] of [['a@example.test', 'Music Club'], ['b@example.test', 'Dance Club']]) assert.equal((await req('/api/members', 'owner@example.test', 'POST', {email, club})).status, 200);
@@ -221,7 +205,7 @@ assert.match(html, /id="opening-melody"/);
 assert.match(gjs, /openingMelody.play\(\)/);
 assert.match(mcss, /mandala-align/);
 assert.match(html, /class="team-footer-link" href="\/team">Team Utkansh/);
-assert.doesNotMatch(html, /Unofficial design prototype · Theme, dates and lineup pending approval/);
+assert.match(html, /annual techno-cultural festival/);
 console.log('Passed: category deep links, sponsor logos, original audio, mandala motion and footer.');
 
 const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
