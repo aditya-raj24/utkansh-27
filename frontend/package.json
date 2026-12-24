@@ -1,0 +1,10 @@
+{
+  "name": "utkansh-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node build.mjs && node ../backend/server.js",
+    "build": "node build.mjs",
+    "preview": "node ../backend/server.js"
+  }
+}

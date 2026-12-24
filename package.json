@@ -3,14 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "NIT Jalandhar techno-cultural festival website",
-  "engines": {
-    "node": ">=22.13.0"
-  },
+  "engines": { "node": ">=22.13.0" },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "npm run build && node tests/regression.test.mjs",
-    "preview": "npm run build && node scripts/preview.mjs",
-    "dev": "npm run preview"
+    "dev": "npm run build && node backend/server.js",
+    "build": "node frontend/build.mjs",
+    "preview": "node backend/server.js",
+    "test": "npm run build && node tests/regression.test.mjs"
   }
 }

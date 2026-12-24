@@ -1,12 +1,10 @@
 # Utkansh ’27 — Colours to Culture
 
-Website project for the NIT Jalandhar techno-cultural festival, 05–07 March 2027. This repository contains the festival website, event management API, database migrations and tests. Festival programmes, artist announcements and partnerships are subject to official approval.
-
-[Current published site](https://utkansh-2027-afterglow.piledsole256.chatgpt.site/)
+Website for the annual techno-cultural festival of NIT Jalandhar, planned for 5–7 March 2027.
 
 ## Getting started
 
-Requirements: Git and Node.js 22.13 or newer (Node.js 24 recommended). The project uses built-in Node APIs, so no third-party npm dependencies are required.
+Install Git and Node.js 22.13 or newer. Node.js 24 is recommended. The current implementation uses native HTML, CSS, JavaScript and Node.js with built-in SQLite, so no external npm packages are needed.
 
 ```bash
 git clone https://github.com/aditya-raj24/utkansh-27.git
@@ -14,54 +12,56 @@ cd utkansh-27
 npm run dev
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The preview builds the Worker, serves every public route, and uses a disposable in-memory SQLite database. It stays on localhost; no real sign-in or admin identity is available. Stop it with Ctrl+C, then restart after edits.
-
-To build or run the regression suite:
+Open http://127.0.0.1:8000. Stop the server with Ctrl+C and restart it after source changes.
 
 ```bash
-npm run build
-npm test
+npm run build    # assemble frontend/dist
+npm test         # build and run regression tests
+npm run preview  # serve an existing build
 ```
 
-Build output is written to `dist/` and excluded from Git. Tests cover the event API, roles, published/draft visibility, page routing, assets, animation lifecycle, history restoration and responsive-motion behavior.
-
-## Repository structure
+## Folder structure
 
 ```text
 utkansh-27/
 ├── frontend/
-│   ├── index.html          # Document shell and section includes
-│   ├── partials/           # Home, events, proshows, stay, team, shared UI
-│   ├── styles/             # Site styling and animations
-│   ├── scripts/            # Navigation, events, motion and history
-│   └── assets/             # Images, logos, fonts and existing audio
+│   ├── public/
+│   │   └── assets/
+│   ├── src/
+│   │   ├── partials/       # page sections
+│   │   ├── scripts/        # user interactions and navigation
+│   │   └── styles/         # visual design and animations
+│   ├── index.html
+│   ├── package.json
+│   └── build.mjs
 ├── backend/
-│   └── worker.js           # HTTP request handler and festival API
+│   ├── app.js             # festival API and route handling
+│   ├── database.js        # local database adapter
+│   └── server.js          # local HTTP server
 ├── database/
-│   └── migrations/        # Versioned SQL and migration journal
-├── scripts/
-│   ├── build.mjs           # Assemble HTML and bundle the Worker
-│   └── preview.mjs         # Local public preview server
+│   └── migrations/
 ├── tests/
 │   └── regression.test.mjs
 ├── docs/
 │   └── architecture.md
-├── .openai/
-│   └── hosting.json        # Existing Sites hosting configuration
 ├── CONTRIBUTING.md
 └── package.json
 ```
 
-The build assembles the HTML partials and preserves the original public asset URLs (for example, `/motion.js`, `/style.css`, and `/assets/...`). Change the relevant partial, not generated HTML in `dist/`. See [architecture notes](docs/architecture.md) for the request flow, auth assumptions and responsibilities of each file.
+The frontend follows a conventional `src/` and `public/` layout. It retains the existing vanilla JavaScript build rather than introducing a new framework or bundler. Generated files live in `frontend/dist/` and are ignored by Git.
+
+## Current functionality
+
+- Festival pages, event categories, heritage transitions, navigation history, and responsive styling.
+- Published event listings and role-based event management API.
+- Database migrations and local test/preview fixtures.
+
+Club account sign-in, persistent production database configuration, registration and other pending festival services can be integrated as backend features when their requirements are finalized. Local development intentionally uses a temporary database and anonymous visitors. The management API remains inaccessible to unauthenticated visitors, and automated tests exercise it with verified test identities.
+
+The frontend's artist, sponsor and event announcements remain subject to official confirmation. Confirm the rights to existing event imagery, college and sponsor logos, fonts and audio before publishing or redistributing them.
 
 ## Team workflow
 
-`main` contains the stable base code. Each teammate works in a dedicated feature or fix branch from the latest main, tests their changes, opens a pull request and waits for the project lead's approval. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Create a separate feature branch from the latest `main`, test changes, and open a pull request. Merge only after project lead approval. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Production configuration
-
-The current deployment uses a Cloudflare Worker-compatible runtime through ChatGPT Sites, a D1 binding named `DB`, and a trusted hosting authentication layer. Apply the database migrations in numeric order. Configure `FEST_ADMIN_EMAIL` through runtime environment/secrets, never commit it.
-
-If migrating to the college domain or another host, configure a trusted authentication gateway that strips caller-provided identity headers and supplies its own verified identity. Do not expose the management API on an unauthenticated Worker that trusts arbitrary `oai-authenticated-user-id` and `oai-authenticated-user-email` headers.
-
-GitHub pushes do not automatically deploy the live website. Deployment is a separate, approved action. Database records, user data, runtime secrets and Git credentials are not included. Confirm redistribution rights for existing photos, college and sponsor logos, fonts and audio before publishing the repository or deploying publicly.
+Deployment is a separate step; a repository push does not publish the website.
