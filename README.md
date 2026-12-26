@@ -2,7 +2,7 @@
 
 Website for the annual techno-cultural festival of NIT Jalandhar, planned for 5–7 March 2027.
 
-## Getting started
+# Getting started
 
 Install Git and Node.js 22.13 or newer. Node.js 24 is recommended. The current implementation uses native HTML, CSS, JavaScript and Node.js with built-in SQLite, so no external npm packages are needed.
 
