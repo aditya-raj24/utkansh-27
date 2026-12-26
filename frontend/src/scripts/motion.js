@@ -180,16 +180,6 @@
     document.addEventListener('visibilitychange', check);
   });
   const paint = () => Promise.race([new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))), new Promise(resolve => setTimeout(resolve, 90))]);
-  const openingMelody = $('#opening-melody');
-  function playOpeningSound() {
-    if (reduced.matches || !openingMelody) return;
-    try {
-      openingMelody.currentTime = 0;
-      openingMelody.volume = .55;
-      const playback = openingMelody.play();
-      playback?. catch (() => {});
-    } catch{}
-  }
   // An in-page Home link is a scroll, not another chapter transition.
   function scrollHomeAnchor(url, behavior = 'auto') {
     if (url.pathname !== '/home') return;
@@ -260,7 +250,6 @@
     let position = null, applied = false, routeLoad = null;
     try {
       if (animated) {
-        playOpeningSound();
         if (useMandala) await beginMandala(r.title); else await beginChapter(r);
       }
       // If Back/Forward was pressed while a scene was assembling, its queued
@@ -410,6 +399,38 @@
       ring.style.transform = 'translate3d(' + (px - 16) + 'px,' + (py - 16) + 'px,0)';
       ring.classList.add('active')
     })
+  }
+  // Cursor-reactive entrance emblem. This is event-driven (not a continuous
+  // animation), so it remains enabled even when the OS requests reduced motion.
+  const entranceEmblem = $('#entrance-emblem');
+  const entranceWrap = $('.entrance-emblem-wrap');
+  let emblemFrame = 0, emblemTransform = '';
+  const resetEntranceEmblem = () => {
+    if (!entranceEmblem) return;
+    entranceEmblem.style.transform = 'translate3d(0,0,0) rotateX(0deg) rotateY(0deg) scale(1)';
+  };
+  if (entranceEmblem && entranceWrap) {
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || body.dataset.route !== 'entry' || entrance.classList.contains('closed')) {
+        resetEntranceEmblem();
+        return;
+      }
+      const rect = entranceWrap.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, (e.clientX - (rect.left + rect.width / 2)) / Math.max(1, window.innerWidth * .48)));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - (rect.top + rect.height / 2)) / Math.max(1, window.innerHeight * .48)));
+      // Deliberately visible travel and tilt: the emblem leans toward the pointer.
+      const x = nx * 42;
+      const y = ny * 34;
+      const rx = -ny * 23;
+      const ry = nx * 27;
+      emblemTransform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.075)`;
+      if (!emblemFrame) emblemFrame = requestAnimationFrame(() => {
+        emblemFrame = 0;
+        entranceEmblem.style.transform = emblemTransform;
+      });
+    }, {passive:true});
+    window.addEventListener('pointerleave', resetEntranceEmblem, {passive:true});
+    window.addEventListener('blur', resetEntranceEmblem);
   }
   window.addEventListener('pointermove', moveRing, {passive: true});
   document.documentElement.addEventListener('pointerleave', hideRing);

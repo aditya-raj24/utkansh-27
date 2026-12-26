@@ -198,21 +198,18 @@ for (const slug of ['canara', 'icici', 'hdfc', 'jiosaavn', 'ntpc', 'bis']) {
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), 'image/svg+xml');
 }
-const audio = await app.fetch(new Request('https://example.test/assets/opening-melody.mp3'), env);
-assert.equal(audio.status, 200);
-assert.equal(audio.headers.get('content-type'), 'audio/mpeg');
-assert.match(html, /id="opening-melody"/);
-assert.match(gjs, /openingMelody.play\(\)/);
+assert.doesNotMatch(html, /<audio\b|opening-melody/);
+assert.doesNotMatch(gjs, /openingMelody|\.play\(\)/);
 assert.match(mcss, /mandala-align/);
 assert.match(html, /class="team-footer-link" href="\/team">Team Utkansh/);
 assert.match(html, /annual techno-cultural festival/);
-console.log('Passed: category deep links, sponsor logos, original audio, mandala motion and footer.');
+console.log('Passed: category deep links, sponsor logos, silent navigation, mandala motion and footer.');
 
 const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
 assert.equal((footer.match(/<a\s/g) || []).length, 1);
 assert.match(footer, /href="\/team">Team Utkansh<\/a>/);
 assert.doesNotMatch(footer, /footer-links/);
-console.log('Passed: only Team Utkansh remains in footer; soft original opening melody.');
+console.log('Passed: only Team Utkansh remains in footer; navigation stays silent.');
 
 assert.match(gjs, /const common=\['about'\]/);
 assert.match(gjs, /nodes:\['home','about-page','ticker','artist-trail','sponsor-ribbon'\]/);

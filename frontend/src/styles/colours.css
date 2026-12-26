@@ -634,3 +634,176 @@ body[data-route="entry"] #loading-screen {
     min-width:0
   }
 }
+
+
+/* Emblem-led entrance: only the Discover button navigates into the site. */
+.entrance {
+  background:#32152b;
+  cursor:default;
+}
+.entrance-content {
+  width:min(92vw,900px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(12px,2.1vh,22px);
+  padding:clamp(24px,5vh,54px) 20px;
+}
+.entrance-kicker {
+  margin:0;
+  color:#f6d5bd;
+  font-size:clamp(10px,1.1vw,13px);
+  font-weight:600;
+  letter-spacing:.24em;
+}
+.entrance-emblem-wrap {
+  width:clamp(190px,27vw,300px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  perspective:900px;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 18px 30px #14081788);
+}
+.entrance-emblem {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  transform:translate3d(var(--emblem-x,0px),var(--emblem-y,0px),0) rotateX(var(--emblem-rx,0deg)) rotateY(var(--emblem-ry,0deg)) scale(1.035);
+  transform-origin:center;
+  transition:transform .18s cubic-bezier(.2,.75,.25,1),filter .25s ease;
+  filter:drop-shadow(0 8px 12px #08040c55);
+  will-change:transform;
+}
+.entrance-emblem-wrap:hover .entrance-emblem {
+  filter:drop-shadow(0 14px 22px #ffb85b66) brightness(1.12);
+}
+.entrance-title {
+  margin:0;
+  color:#fff0df;
+  font-family:Georgia,serif;
+  font-size:clamp(34px,5.2vw,62px);
+  line-height:1;
+  letter-spacing:.055em;
+  text-shadow:0 5px 22px #16081788;
+}
+.entrance-title em {
+  color:#ffc16d;
+  font-style:normal;
+}
+.entrance-tagline {
+  max-width:540px;
+  margin:0 0 8px;
+  color:#e9c8c0;
+  font-size:clamp(11px,1.35vw,15px);
+  letter-spacing:.2em;
+  line-height:1.7;
+  text-transform:uppercase;
+}
+.entrance .discover-enter {
+  margin-top:clamp(4px,1vh,12px);
+  min-width:210px;
+  padding:15px 25px;
+  border:1px solid #ffc16d;
+  border-radius:3px;
+  color:#fff0df;
+  background:linear-gradient(135deg,#7b3152,#4b1d42);
+  box-shadow:0 0 0 1px #ffc16d44,0 10px 30px #16081755;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:none;
+}
+.entrance .discover-enter span { margin-left:10px; color:#ffc16d; transition:transform .2s ease; }
+.entrance .discover-enter:hover span { transform:translate(3px,-3px); }
+.entrance .discover-enter:hover,.entrance .discover-enter:focus-visible {
+  transform:translateY(-3px);
+  background:linear-gradient(135deg,#91405e,#62234d);
+  box-shadow:0 0 0 1px #ffd994,0 14px 36px #16081777;
+}
+@media(max-width:600px) {
+  .entrance-content { gap:15px; }
+  .entrance-emblem-wrap { width:clamp(170px,54vw,235px); }
+  .entrance-title { font-size:clamp(34px,10vw,48px); }
+  .entrance-tagline { max-width:300px; letter-spacing:.12em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  /* Cursor response is direct user input, not ambient motion. Keep it available. */
+  .entrance-emblem { transition:filter .2s ease; }
+}
+
+/* Final entrance balance: compact festival title and always-visible Discover CTA. */
+.entrance .entrance-content {
+  width:min(94vw,1000px);
+  min-height:100svh;
+  box-sizing:border-box;
+  padding:clamp(18px,3.2vh,34px) 20px;
+  gap:clamp(8px,1.45vh,15px);
+  justify-content:center;
+  transform:none;
+}
+.entrance .entrance-kicker {
+  font-size:clamp(9px,.9vw,12px);
+  line-height:1.5;
+  letter-spacing:.2em;
+}
+.entrance .entrance-emblem-wrap {
+  width:clamp(142px,18vw,218px);
+  flex:0 0 auto;
+}
+.entrance .entrance-title,
+.entrance .entrance-content .entrance-title {
+  margin:0;
+  font-size:clamp(38px,5.1vw,64px);
+  line-height:.98;
+  letter-spacing:.045em;
+}
+.entrance .entrance-title em {
+  display:block;
+  margin-top:.08em;
+  font-size:.82em;
+  line-height:1;
+}
+.entrance .entrance-tagline {
+  max-width:520px;
+  margin:0;
+  font-size:clamp(9px,1vw,12px);
+  line-height:1.55;
+  letter-spacing:.16em;
+}
+.entrance .discover-enter {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  min-width:190px;
+  margin:clamp(3px,.7vh,8px) 0 0;
+  padding:12px 22px;
+  visibility:visible;
+  opacity:1;
+  position:relative;
+  z-index:5;
+  font-size:11px;
+  line-height:1.2;
+}
+@media (max-height:760px) and (min-width:601px) {
+  .entrance .entrance-content { gap:7px; padding-block:12px; }
+  .entrance .entrance-emblem-wrap { width:clamp(120px,16vh,170px); }
+  .entrance .entrance-title,
+  .entrance .entrance-content .entrance-title { font-size:clamp(34px,5vh,48px); }
+  .entrance .discover-enter { min-height:40px; padding:10px 18px; }
+}
+@media (max-width:600px) {
+  .entrance .entrance-content { gap:12px; padding:20px 16px; }
+  .entrance .entrance-emblem-wrap { width:clamp(132px,42vw,190px); }
+  .entrance .entrance-title,
+  .entrance .entrance-content .entrance-title { font-size:clamp(36px,9vw,48px); }
+  .entrance .entrance-tagline { max-width:300px; font-size:9px; letter-spacing:.11em; }
+  .entrance .discover-enter { min-height:44px; min-width:180px; }
+}
